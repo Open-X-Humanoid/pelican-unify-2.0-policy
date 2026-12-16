@@ -25,7 +25,9 @@
 
 Consider a desk with a mouse, a keyboard and an alarm clock. Once the mouse is on its pad, the robot needs to switch to the keyboard. The first frame shows where everything started. Recent views show which part of the instruction the robot has already carried out.
 
-[![Think, Plan and Execute share a Qwen3.5 model. Visual memory, the current view, action queries and robot state condition a Cosmos diffusion transformer.](assets/figures/think-plan-execute.png)](assets/figures/think-plan-execute.png)
+[![Think, Plan and Execute share a Qwen3.5 model. Visual memory, the current view, action queries and robot state condition a Cosmos diffusion transformer.](assets/figures/inference_overview.png)](https://raw.githubusercontent.com/Open-X-Humanoid/pelican-unify-2.0-policy/main/assets/figures/inference_overview.png)
+
+[View the full-resolution diagram (5100 × 2781 PNG)](https://raw.githubusercontent.com/Open-X-Humanoid/pelican-unify-2.0-policy/main/assets/figures/inference_overview.png)
 
 1. **Think.** Given the initial scene and the full instruction, the vision-language model identifies the objects and the order of operations.
 2. **Plan.** The model compares the latest views with the initial frame and recent plans. It selects a subtask and marks the starting and target regions for the movement.
@@ -35,25 +37,7 @@ The three stages share Qwen3.5 weights and use different prompts. A Wan2.2 VAE e
 
 ## RoboDojo results
 
-We evaluated **Pelican-Unify 2.0 Nano Preview** locally on RoboDojo with the ARX X5 robot across three seeds. The policy earned **52.79 / 100** overall and completed **47.12%** of episodes. Memory was its strongest category, with a **74.56%** success rate.
-
-![RoboDojo success rates and scores across five capabilities. Exact values and standard deviations are available below.](assets/robodojo.png)
-
-<details>
-<summary><strong>Full results with variation across seeds</strong></summary>
-
-The table reports mean ± standard deviation across seeds. Success rate counts completed episodes. Score also gives credit for partial progress where the task allows it.
-
-| Capability | Success rate (%) ↑ | Score / 100 ↑ |
-|:--|--:|--:|
-| Generalization | 53.44 ± 0.68 | 59.19 ± 0.13 |
-| Precision | 40.50 ± 1.54 | 47.73 ± 1.31 |
-| Long-Horizon | 43.67 ± 2.25 | 58.14 ± 1.12 |
-| Memory | 74.56 ± 3.01 | 75.00 ± 3.05 |
-| Open | 23.42 ± 1.23 | 23.88 ± 1.25 |
-| **Overall** | **47.12 ± 0.53** | **52.79 ± 0.39** |
-
-</details>
+Official RoboDojo results for **Pelican-Unify 2.0 Nano Preview** are pending.
 
 ## Grasp recovery
 
@@ -68,7 +52,7 @@ These clips come from selected successful runs across policy variants. We added 
 
 ## Scene generalization
 
-In the Generalization split, success fell from **60.44%** in standard scenes to **46.44%** in randomized scenes. The four successful runs below show changes in surface texture, object appearance and surrounding clutter. Select any accelerated preview for the full episode at normal speed.
+The four successful runs below show changes in surface texture, object appearance and surrounding clutter. Select any accelerated preview for the full episode at normal speed.
 
 | Fold a plaid shirt | Stack blue bowls |
 |:---:|:---:|
