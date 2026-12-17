@@ -5,7 +5,7 @@
 <p align="center">
   <strong>Beijing Innovation Center of Humanoid Robotics (X-Humanoid)</strong><br>
   <a href="#how-it-works">Architecture</a> &nbsp; · &nbsp;
-  <a href="#robodojo-results">Results</a> &nbsp; · &nbsp;
+  <a href="#robodojo-results">RoboDojo</a> &nbsp; · &nbsp;
   <a href="#grasp-recovery">Recovery</a> &nbsp; · &nbsp;
   <a href="#scene-generalization">Generalization</a> &nbsp; · &nbsp;
   <a href="#roboexam">RoboExam</a> &nbsp; · &nbsp;
@@ -61,6 +61,22 @@ The four successful runs below show changes in surface texture, object appearanc
 | [![The robot stores blue headphones and a laptop on a bright pink desk.](assets/previews/laptop-and-headphones.webp)](assets/videos/laptop-and-headphones.mp4) | [![The left arm orders small red dolls on a mottled surface.](assets/previews/nesting-dolls.webp)](assets/videos/nesting-dolls.mp4) |
 
 ## RoboExam
+
+### T3 results · CK17451
+
+| Setting | Successes / scored episodes | Reported SR ↑ | Subtask score ↑ |
+|:--|--:|--:|--:|
+| In-distribution (ID) | 43/120 | 35.83% | 39.58 |
+| Visual OOD | 16/120 | 13.33% | 18.29 |
+| Semantic OOD | 41/120 | 34.17% | 40.83 |
+| Behavioral OOD | 32/119 | 26.67% | 33.40 |
+| **OOD mean** | **89/359** | **24.72%** | **30.84** |
+| Recovery | 26/120 | 21.67% | 28.00 |
+| **T3 overall** | **158/599** | **26.33%** | **32.02** |
+
+The OOD mean gives equal weight to visual, semantic and behavioral shifts. Episode counts are pooled. Reported success rates (SR) follow the evaluation summary and can differ from the fraction of scored episodes that succeeded.
+
+### Side-by-side comparisons
 
 Each pair shows a reference run on the left and a variation on the right. These are qualitative comparisons. Select a pair for the original recording.
 
