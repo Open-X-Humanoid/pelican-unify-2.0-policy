@@ -115,20 +115,6 @@ We use the same manipulation sequence to ask three questions. What happened? Wha
 
 The language model learns to describe past actions and plan future ones. During execution training, the diffusion transformer receives the plan, observations and history, then learns to predict video and actions together through flow matching. A stop-gradient at the language interface keeps the execution loss from updating the language model.
 
-<details>
-<summary><strong>Subtask planning study · Data mixture and supervision</strong></summary>
-
-In a separate planning study, we fine-tuned Qwen3-VL-8B-Instruct on 161,946 examples.
-
-| Training examples | Count | Share |
-|:--|--:|--:|
-| Visual understanding, spatial reasoning and embodied tasks | 121,946 | 75.3% |
-| Structured subtask planning from ten sources | 40,000 | 24.7% |
-
-Each planning example pairs an image and task goal with a 5–30 second prediction window. The target describes the goal, the ordered steps, the scene and the objects. We checked that the time window matched the action labels and that left and right arm references were consistent.
-
-</details>
-
 ---
 
 <p align="center">

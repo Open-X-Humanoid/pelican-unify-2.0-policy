@@ -79,7 +79,6 @@
  <div class="eyebrow">Training</div><h2>Learning video and action together</h2>
  <p class="text">The language model describes past actions and plans the next steps. During execution training, the diffusion transformer learns to predict video and actions together through flow matching. A stop-gradient keeps the execution loss from updating the language model.</p>
  <a class="diagram" href="assets/figures/pretraining.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/pretraining.png" width="3840" height="2160" alt="Language and execution updates, training targets and attention masks"><span>Open full resolution <svg><use href="#arrow"/></svg></span></a>
- <details><summary>Subtask planning study</summary><p>In a separate study, we fine-tuned Qwen3-VL-8B-Instruct on 121,946 visual understanding, spatial reasoning and embodied task examples, plus 40,000 structured plans from ten sources. Each plan pairs an image and a goal with a 5–30 second prediction window.</p></details>
 </section>
 </main>
 <footer><div class="wrap row"><a class="brand" href="#top"><img src="site/x-humanoid.png" alt="" width="30" height="30">X-Humanoid</a><span>Beijing Innovation Center of Humanoid Robotics</span><a href="https://github.com/Open-X-Humanoid/pelican-unify-2.0">Pelican-Unify 2.0 · Video generation ↗</a></div></footer>
