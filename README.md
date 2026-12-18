@@ -4,6 +4,7 @@
 
 <p align="center">
   <strong>Beijing Innovation Center of Humanoid Robotics (X-Humanoid)</strong><br>
+  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/"><strong>Project page</strong></a> &nbsp; · &nbsp;
   <a href="#how-it-works">Architecture</a> &nbsp; · &nbsp;
   <a href="#robodojo-results">RoboDojo</a> &nbsp; · &nbsp;
   <a href="#grasp-recovery">Recovery</a> &nbsp; · &nbsp;
