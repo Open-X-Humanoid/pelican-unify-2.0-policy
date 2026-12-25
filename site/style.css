@@ -105,11 +105,12 @@ dialog .row{flex-wrap:nowrap;gap:8px}dialog h3{font-size:17px}dialog .circle{fle
 
 /* The film fills the stage, with the subject to the right of the title. */
 .hero{position:relative;isolation:isolate;background:#070d16}
-.cinema{position:absolute;top:50%;right:0;transform:translateY(-50%);height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
+.cinema{position:absolute;top:44%;right:0;transform:translateY(-50%) scale(.7);transform-origin:65% 50%;height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
 .cinema video{display:block;width:100%;height:100%;object-fit:cover;object-position:25% 61%}
-.cinema:after{content:"";position:absolute;inset:-1px;background:
- linear-gradient(90deg,#070d16 0%,rgba(7,13,22,.95) 6%,rgba(7,13,22,.52) 19%,rgba(7,13,22,.05) 42%,transparent 66%),
- linear-gradient(0deg,#070d16 0%,rgba(7,13,22,.87) 8%,rgba(7,13,22,.22) 25%,transparent 42%,transparent 74%,#070d16 100%)}
+.cinema:after{content:"";position:absolute;inset:-2px;background:
+ linear-gradient(90deg,#070d16 0%,transparent 27%,transparent 83%,#070d16 100%),
+ linear-gradient(0deg,#070d16 0%,transparent 24%,transparent 75%,#070d16 100%),
+ radial-gradient(ellipse 65% 66% at center,transparent 56%,#070d16 100%)}
 #flow{position:absolute;width:86%;height:62%;left:-30%;bottom:-20%;z-index:-1;opacity:.36;mask-image:radial-gradient(closest-side,#000,transparent)}
 .stage{padding:clamp(64px,6vw,104px) 0 34px}
 h1{font-size:clamp(48px,5.98vw,88px)}
@@ -190,10 +191,10 @@ h1{font-size:clamp(48px,5.98vw,88px)}
 }
 @media(max-width:760px){
  .stage{padding:38px 0 22px}.intro p{max-width:450px;font-size:16px}
- .cinema{inset:auto 0 56px;transform:none;width:100%;height:56.25vw}
- .cinema:after{background:linear-gradient(0deg,#070d16 0%,rgba(7,13,22,.64) 10%,transparent 26%,transparent 74%,#070d16 100%)}
+ .cinema{inset:auto 15% 56px;transform:none;width:70%;height:39.375vw}
+ .cinema:after{background:linear-gradient(90deg,#070d16,transparent 16% 84%,#070d16),linear-gradient(0deg,#070d16,transparent 21% 79%,#070d16),radial-gradient(ellipse 65% 66% at center,transparent 54%,#070d16 100%)}
 
- .cue{margin-top:calc(56.25vw + 19px);gap:13px;position:relative}
+ .cue{margin-top:calc(39.375vw + 25px);gap:13px;position:relative}
  #chapters{width:auto;flex:1}
  #motion{width:32px;height:32px}
  .camera{position:absolute;bottom:calc(100% + 13px);right:0;letter-spacing:1px;font-size:9px;gap:6px}
