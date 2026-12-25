@@ -20,7 +20,7 @@ nav{gap:clamp(20px,3vw,50px);font-size:14px;color:#c2cbd8;font-weight:600}
 nav a:hover,footer a:hover{color:var(--mint)}
 .github,.secondary,.primary{border:1px solid #ffffff42;border-radius:100px;gap:10px;height:50px;justify-content:center;padding:0 23px;font-weight:700;font-size:14px}
 .github{height:40px;padding:0 16px;font-size:14px}.github .small{width:14px;height:14px}
-.hero{overflow:hidden;background:radial-gradient(ellipse 47% 68% at 82% 47%,#10294496,transparent),linear-gradient(125deg,#080d16,#080f1c 60%,#07121a);border-bottom:1px solid var(--rule)}
+.hero{overflow:hidden;border-bottom:1px solid var(--rule)}
 .eyebrow,small,.meta{font:500 12px/1.4 var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--mint)}
 .eyebrow{gap:13px}.eyebrow:before{content:"";height:1px;width:34px;background:currentColor}
 h1,h2,h3,p{margin:0}
@@ -103,29 +103,36 @@ dialog .row{flex-wrap:nowrap;gap:8px}dialog h3{font-size:17px}dialog .circle{fle
 @media(max-width:520px){.gallery{grid-template-columns:1fr}.title{font-size:19px}.shot .circle{width:38px;height:38px;left:16px;bottom:14px}.time{bottom:20px;right:14px;font-size:13px}.switch button{font-size:12px;padding:7px 8px}.actions>*{font-size:12px;padding:0 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Real robot reel */
-.hero{position:relative;isolation:isolate}
-#flow{position:absolute;width:134%;height:80%;left:-31%;bottom:-32%;z-index:-1;opacity:.46;mask-image:linear-gradient(transparent,#000 74%)}
-.stage{display:grid;grid-template-columns:43% 54%;gap:3%;align-items:center;padding:clamp(62px,6.4vw,114px) 0}
-h1{font-size:clamp(52px,5.82vw,86px)}
-.intro p{max-width:425px}
-.reel{min-width:0}
-.screen,.film{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#101c2a;display:block;width:100%;aspect-ratio:16/9}
-.screen{box-shadow:0 32px 70px -18px #010813a6,0 0 86px -30px #40b9c045}
-.screen:after,.film:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff32;border-radius:inherit;pointer-events:none}
-.screen video,.film video{display:block;height:100%;width:100%;object-fit:cover}
-.camera,#motion,.enlarge{position:absolute;background:#05101caa;backdrop-filter:blur(9px);border:1px solid #ffffff4f;display:flex;align-items:center}
-.camera{top:16px;left:16px;border-radius:24px;padding:8px 13px;gap:9px;font:500 11px/1.1 var(--mono);text-transform:uppercase;letter-spacing:1px}
-.camera:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mint)}
-#motion{bottom:16px;right:16px}
+/* The film fills the stage, with the subject to the right of the title. */
+.hero{position:relative;isolation:isolate;background:#070d16}
+.cinema{position:absolute;top:50%;right:0;transform:translateY(-50%);height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
+.cinema video{display:block;width:100%;height:100%;object-fit:cover;object-position:25% 61%}
+.cinema:after{content:"";position:absolute;inset:-1px;background:
+ linear-gradient(90deg,#070d16 0%,rgba(7,13,22,.95) 6%,rgba(7,13,22,.52) 19%,rgba(7,13,22,.05) 42%,transparent 66%),
+ linear-gradient(0deg,#070d16 0%,rgba(7,13,22,.87) 8%,rgba(7,13,22,.22) 25%,transparent 42%,transparent 74%,#070d16 100%)}
+#flow{position:absolute;width:86%;height:62%;left:-30%;bottom:-20%;z-index:-1;opacity:.36;mask-image:radial-gradient(closest-side,#000,transparent)}
+.stage{padding:clamp(64px,6vw,104px) 0 34px}
+h1{font-size:clamp(48px,5.98vw,88px)}
+.intro p{max-width:min(406px,40%);color:#c9d2df;text-wrap:balance}
+.actions{gap:28px}
+.actions a{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:650}
+.actions a:hover{color:var(--mint)}
+.cue{display:flex;align-items:center;gap:24px;margin-top:clamp(48px,5.5vw,94px)}
+.camera{margin-left:auto;display:flex;align-items:center;gap:10px;color:#e1e9f3;font:11px/1.4 var(--mono);letter-spacing:1.45px;text-transform:uppercase}
+.camera svg{color:var(--mint)}
+#motion{border-color:#fff6;background:transparent;flex:none}
 #motion:hover,.film:hover .enlarge{color:#04111c;background:var(--mint)}
 #motion svg{width:15px}
-#chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:19px}
-#chapters button{position:relative;padding:15px 0 3px;text-align:left;color:#b7c4d7;font-size:15px;font-weight:650}
+#chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(57%,680px)}
+#chapters button{position:relative;padding:0 0 11px;text-align:left;color:#b7c4d7;font-size:15px;font-weight:650}
 #chapters button span{font:12px var(--mono);margin-right:10px;color:#9baabd}
-#chapters button:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;border-radius:5px;background:linear-gradient(to right,var(--mint) var(--played,0%),#ffffff30 0)}
+#chapters button:before{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(to right,var(--mint) var(--played,0%),#ffffff36 0)}
 #chapters button:hover,#chapters [aria-pressed=true]{color:white}
 #chapters [aria-pressed=true] span,#chapters button:hover span{color:var(--mint)}
+.film{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:#101c2a;display:block;width:100%;aspect-ratio:16/9}
+.film:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff32;border-radius:inherit;pointer-events:none}
+.film video{display:block;height:100%;width:100%;object-fit:cover}
+.enlarge{position:absolute;background:#05101caa;backdrop-filter:blur(9px);border:1px solid #ffffff4f;display:flex;align-items:center}
 /* Paired playback */
 #robots{position:relative;padding-top:60px}
 .jump{position:absolute;top:0}
@@ -167,24 +174,33 @@ h1{font-size:clamp(52px,5.82vw,86px)}
 #context{margin-top:16px}
 @media(max-width:1120px){
  .actions{gap:10px}.actions>*{font-size:13px;padding:0 15px}
- .intro p{max-width:96%}
+ .intro p{max-width:40%}.actions a{padding:0 0 0 10px}
  #chapters button{font-size:14px}
  .view-title small{letter-spacing:1px}
 }
 @media(max-width:990px){
- .stage{padding:50px 0}.actions>*{font-size:12px;padding:0 12px;gap:6px;height:44px}
+ .stage{padding:50px 0 28px}.actions>*{font-size:12px;padding:0 12px;gap:6px;height:44px}
  h1{font-size:6.1vw;margin:18px 0}
  .intro p{font-size:15px}.actions{margin-top:24px}
- #chapters{gap:9px;margin-top:14px}
- #chapters button{font-size:13px;padding-top:10px}
+ #chapters{gap:9px}
+ #chapters button{font-size:13px;padding-bottom:9px}
  #chapters button span{font-size:11px;margin-right:6px}
  #pair{gap:16px}.view-title strong{font-size:14px}
- .camera{font-size:10px;top:10px;left:10px}
+ .camera{font-size:10px}.cue{gap:16px}
 }
 @media(max-width:760px){
- .stage{display:block;padding:42px 0 34px}.intro p{max-width:500px;font-size:16px}
+ .stage{padding:38px 0 22px}.intro p{max-width:450px;font-size:16px}
+ .cinema{inset:auto 0 56px;transform:none;width:100%;height:56.25vw}
+ .cinema:after{background:linear-gradient(0deg,#070d16 0%,rgba(7,13,22,.64) 10%,transparent 26%,transparent 74%,#070d16 100%)}
+
+ .cue{margin-top:calc(56.25vw + 19px);gap:13px;position:relative}
+ #chapters{width:auto;flex:1}
+ #motion{width:32px;height:32px}
+ .camera{position:absolute;bottom:calc(100% + 13px);right:0;letter-spacing:1px;font-size:9px;gap:6px}
+ .camera svg{width:14px;height:14px}
+ .actions a{font-size:13px;padding:0 2px}
  h1{font-size:clamp(45px,12.8vw,72px);margin:16px 0 20px}
- #flow{width:175%;bottom:0;left:-57%;height:100%;opacity:.38}
+ #flow{width:145%;top:0;left:-21%;height:50%;opacity:.4}
  .reel{margin-top:32px}.screen{border-radius:12px}
  .actions{margin-top:20px;gap:10px}.actions>*{padding:0 16px;font-size:13px}
  #motion{width:32px;height:32px;bottom:10px;right:10px}
@@ -195,11 +211,11 @@ h1{font-size:clamp(52px,5.82vw,86px)}
  .sequence{margin-top:6px}.sequence button{font-size:12px;gap:6px;padding:6px 0}
  .sequence button:before{width:9px;height:9px}
  .transport{gap:12px;margin-top:14px}#clock{font-size:12px}
- #context{font-size:13px}.camera{font-size:9px;padding:7px 9px}
+ #context{font-size:13px}
 }
 @media(max-width:420px){
  .actions>*{font-size:12px;padding:0 12px}
- #chapters button{font-size:12px}#chapters button span{font-size:10px;margin-right:5px}
+ #chapters button{font-size:12px}#chapters button span{font-size:10px;margin-right:5px}.actions a{font-size:12px}
  #surfaces{gap:12px}#surfaces button{font-size:12px}
 }
 @media(max-width:360px){

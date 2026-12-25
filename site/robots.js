@@ -48,7 +48,7 @@
  }
  function chapter() {
    const t = reel.currentTime
-   camera.textContent = t < 3 ? 'AgileX · Front' : t < 6 ? 'AgileX · Left wrist' : 'Tiangong 3.0 · Head'
+   camera.textContent = t < 12 ? 'Tiangong 3.0 · Head' : t < 15 ? 'AgileX · Front' : 'AgileX · Left wrist'
    chapters.forEach((b,i) => {
      b.setAttribute('aria-pressed', Math.min(2, Math.floor(t/6)) === i)
      b.style.setProperty('--played', Math.max(0, Math.min(100,(t/6-i)*100)) + '%')
@@ -70,7 +70,7 @@
    reel.pause()
    showClip([id, 'Real robots', title, '', detail])
  }
- $('#watch').onclick = () => openVideo('Real robot highlights', 'AgileX PiPER plays the xylophone. Tiangong 3.0 stacks blocks and solves an equation. Selected clips at accelerated speed.', 'robot-highlights')
+ $('#watch').onclick = () => openVideo('Real robot highlights', 'Tiangong 3.0 stacks blocks and solves an equation. AgileX PiPER plays the xylophone. Selected clips at accelerated speed.', 'robot-highlights')
  dialog.addEventListener('close',reelPlayback)
  new IntersectionObserver(([entry]) => {
    reelVisible = entry.intersectionRatio >= 0.5

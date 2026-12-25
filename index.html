@@ -9,10 +9,10 @@
 <meta property="og:image" content="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/assets/banner.png">
 <link rel="icon" href="site/x-humanoid.png">
 <link rel="preload" href="site/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/style.css?v=robots">
-<script defer src="site/wave.js?v=robots"></script>
-<script defer src="site/page.js?v=robots"></script>
-<script defer src="site/robots.js"></script>
+<link rel="stylesheet" href="site/style.css?v=cinema">
+<script defer src="site/wave.js?v=cinema"></script>
+<script defer src="site/page.js?v=cinema"></script>
+<script defer src="site/robots.js?v=cinema"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,28 +29,28 @@
 </div></header>
 <main>
 <section class="hero" aria-labelledby="model">
+ <div class="cinema">
+  <video id="highlights" muted playsinline loop preload="metadata" width="1152" height="648" poster="site/posters/robot-highlights.jpg?v=2" src="assets/videos/robot-highlights.mp4?v=2" aria-label="Accelerated highlights of block stacking, equation solving and xylophone playing"></video>
+ </div>
  <canvas id="flow" aria-hidden="true"></canvas>
  <div class="wrap stage">
   <div class="intro">
    <div class="eyebrow">Bimanual manipulation</div>
    <h1 id="model">Pelican-Unify<br>2.0 <span>Policy</span></h1>
-   <p>A robot policy that turns language and visual memory into coordinated actions, from stacking blocks in order to playing a xylophone.</p>
+   <p>A robot policy that uses language and visual memory to coordinate both arms, one move at a time.</p>
    <div class="actions">
     <button class="primary" id="watch"><svg><use href="#play"/></svg>Watch highlights</button>
-    <a class="secondary" href="#robots">Explore demos<svg class="down"><use href="#arrow"/></svg></a>
+    <a href="#robots">Explore demos<svg class="down"><use href="#arrow"/></svg></a>
    </div>
   </div>
-  <div class="reel">
-   <div class="screen">
-    <video id="highlights" muted playsinline loop preload="metadata" width="1152" height="648" poster="site/posters/robot-highlights.jpg" src="assets/videos/robot-highlights.mp4" aria-label="Accelerated highlights of xylophone playing, block stacking and equation solving"></video>
-    <span class="camera" id="camera">AgileX · Front</span>
-    <button id="motion" class="circle" aria-label="Play highlights"><svg><use href="#play"/></svg></button>
-   </div>
+  <div class="cue">
+   <button id="motion" class="circle" aria-label="Play highlights"><svg><use href="#play"/></svg></button>
    <div id="chapters" role="group" aria-label="Jump to a highlight">
-    <button aria-pressed="true"><span>01</span>Xylophone</button>
-    <button aria-pressed="false"><span>02</span>Stacking</button>
-    <button aria-pressed="false"><span>03</span>Equations</button>
+    <button aria-pressed="true"><span>01</span>Stacking</button>
+    <button aria-pressed="false"><span>02</span>Equations</button>
+    <button aria-pressed="false"><span>03</span>Xylophone</button>
    </div>
+   <span class="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="3.5"/></svg><span id="camera">Tiangong 3.0 · Head</span></span>
   </div>
  </div>
 </section>

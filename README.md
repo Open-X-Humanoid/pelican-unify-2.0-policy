@@ -17,11 +17,11 @@
 **Pelican-Unify 2.0 Policy** turns a language instruction and live camera views into actions for two robot arms. It keeps a visual record of the starting scene and recent movements so it can plan the next step from what actually happened.
 
 <p align="center">
-  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#robots"><img src="assets/previews/real-robots.webp" width="100%" alt="Robots strike a rainbow xylophone, stack three blocks and fill the missing digit in 9 + 8 = 17."></a>
+  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#robots"><img src="assets/previews/real-robots.webp" width="100%" alt="Robots stack three blocks, fill the missing digit in 9 + 8 = 17 and play a rainbow xylophone."></a>
   <br>
-  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#xylophone">Compare camera views</a> &nbsp; · &nbsp;
   <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#stacking">Follow the plan</a> &nbsp; · &nbsp;
-  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#equations">Compare equations</a>
+  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#equations">Compare equations</a> &nbsp; · &nbsp;
+  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#xylophone">Compare camera views</a>
 </p>
 
 ## Real robot demos
@@ -30,9 +30,9 @@ On the [project page](https://open-x-humanoid.github.io/pelican-unify-2.0-policy
 
 | Task | What to look for | Watch |
 |:--|:--|:--|
-| **Xylophone** · AgileX PiPER | Follow the mallet from the front and left wrist across three table surfaces. | [Synchronized views](https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#xylophone) |
 | **Block stacking** · Tiangong 3.0 | The purple stack starts with the left arm and the orange stack starts with the right. The red and green boxes mark the pick and placement targets. | [Purple → green → yellow](assets/videos/blocks-id.mp4) · [Orange → yellow → blue](assets/videos/blocks-ood.mp4) |
 | **Equations** · Tiangong 3.0 | Both examples need the block marked **1**. Its role changes from a missing addend to the tens digit of the answer. | [□ + 7 = 8](assets/videos/equation-id.mp4) · [9 + 8 = □7](assets/videos/equation-ood.mp4) |
+| **Xylophone** · AgileX PiPER | Follow the mallet from the front and left wrist across three table surfaces. | [Synchronized views](https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#xylophone) |
 
 ## How it works
 

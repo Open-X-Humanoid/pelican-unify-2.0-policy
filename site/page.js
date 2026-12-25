@@ -16,7 +16,7 @@ const dialog=$('dialog'),player=$('dialog video')
 function showClip([id,category,title,duration,caption]){
  $('#clipTitle').textContent=title
  $('#caption').textContent=caption
- player.src='assets/videos/'+id+'.mp4'
+ player.src='assets/videos/'+id+'.mp4'+(id==='robot-highlights'?'?v=2':'')
  dialog.showModal()
  player.play().catch(()=>{})
 }
