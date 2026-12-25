@@ -25,7 +25,8 @@ nav a:hover,footer a:hover{color:var(--mint)}
 .eyebrow{gap:13px}.eyebrow:before{content:"";height:1px;width:34px;background:currentColor}
 h1,h2,h3,p{margin:0}
 h1{line-height:1.03;letter-spacing:-.068em;font-weight:650;margin:23px 0}
-h1 span{background:linear-gradient(103deg,#a2ffe3 4%,#62dfde 60%,#70bbff);background-clip:text;color:transparent}
+/* Negative tracking lets the last glyph overhang its gradient. */
+h1 span{padding:0 .12em .1em 0;margin-right:-.12em;background:linear-gradient(103deg,#a2ffe3 4%,#62dfde 60%,#70bbff);background-clip:text;color:transparent}
 p{color:var(--muted)}
 .intro p{max-width:min(440px,84%);font-size:clamp(16px,1.32vw,20px);line-height:1.65;letter-spacing:-.2px;color:#bbc7d8}
 .actions{margin-top:34px;gap:14px;flex-wrap:wrap}
@@ -104,13 +105,13 @@ dialog .row{flex-wrap:nowrap;gap:8px}dialog h3{font-size:17px}dialog .circle{fle
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* The film fills the stage, with the subject to the right of the title. */
-.hero{position:relative;isolation:isolate;background:#070d16}
-.cinema{position:absolute;top:44%;right:0;transform:translateY(-50%) scale(.7);transform-origin:65% 50%;height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
+.hero{--film-scale:.77;position:relative;isolation:isolate;background:#070d16}
+.cinema{position:absolute;top:44%;right:0;transform:translateY(-50%) scale(var(--film-scale));transform-origin:65% 50%;height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
 .cinema video{display:block;width:100%;height:100%;object-fit:cover;object-position:25% 61%}
 .cinema:after{content:"";position:absolute;inset:-2px;background:
- linear-gradient(90deg,#070d16 0%,transparent 27%,transparent 83%,#070d16 100%),
- linear-gradient(0deg,#070d16 0%,transparent 24%,transparent 75%,#070d16 100%),
- radial-gradient(ellipse 65% 66% at center,transparent 56%,#070d16 100%)}
+ linear-gradient(90deg,#070d16 0%,transparent 24.3%,transparent 84.7%,#070d16 100%),
+ linear-gradient(0deg,#070d16 0%,transparent 21.6%,transparent 77.5%,#070d16 100%),
+ radial-gradient(ellipse 65% 66% at center,transparent 60.4%,#070d16 100%)}
 #flow{position:absolute;width:86%;height:62%;left:-30%;bottom:-20%;z-index:-1;opacity:.36;mask-image:radial-gradient(closest-side,#000,transparent)}
 .stage{padding:clamp(64px,6vw,104px) 0 34px}
 h1{font-size:clamp(48px,5.98vw,88px)}
@@ -191,10 +192,11 @@ h1{font-size:clamp(48px,5.98vw,88px)}
 }
 @media(max-width:760px){
  .stage{padding:38px 0 22px}.intro p{max-width:450px;font-size:16px}
- .cinema{inset:auto 15% 56px;transform:none;width:70%;height:39.375vw}
- .cinema:after{background:linear-gradient(90deg,#070d16,transparent 16% 84%,#070d16),linear-gradient(0deg,#070d16,transparent 21% 79%,#070d16),radial-gradient(ellipse 65% 66% at center,transparent 54%,#070d16 100%)}
+ .hero{--film-height:calc(56.25vw * var(--film-scale))}
+ .cinema{inset:auto 0 56px;margin-inline:auto;transform:none;width:calc(100% * var(--film-scale));height:var(--film-height)}
+ .cinema:after{background:linear-gradient(90deg,#070d16,transparent 14.4% 85.6%,#070d16),linear-gradient(0deg,#070d16,transparent 18.9% 81.1%,#070d16),radial-gradient(ellipse 65% 66% at center,transparent 58.6%,#070d16 100%)}
 
- .cue{margin-top:calc(39.375vw + 25px);gap:13px;position:relative}
+ .cue{margin-top:calc(var(--film-height) + 25px);gap:13px;position:relative}
  #chapters{width:auto;flex:1}
  #motion{width:32px;height:32px}
  .camera{position:absolute;bottom:calc(100% + 13px);right:0;letter-spacing:1px;font-size:9px;gap:6px}
