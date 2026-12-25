@@ -2,6 +2,9 @@
  const reel = $('#highlights')
  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
  const chapters = Array.from($('#chapters').children)
+ const instructions = document.querySelectorAll('#instruction p')
+ const chapterLength = 6
+ const chapterIndex = t => Math.min(chapters.length - 1, Math.floor(t / chapterLength))
  const camera = $('#camera')
  const motion = $('#motion')
  const transport = $('#sync')
@@ -46,21 +49,29 @@
    if (reelWanted && reelVisible && !dialog.open && !document.hidden) reel.play().catch(() => {})
    else reel.pause()
  }
+ let activeChapter = -1
  function chapter() {
    const t = reel.currentTime
-   camera.textContent = t < 12 ? 'Tiangong 3.0 · Head' : t < 15 ? 'AgileX · Front' : 'AgileX · Left wrist'
-   chapters.forEach((b,i) => {
-     b.setAttribute('aria-pressed', Math.min(2, Math.floor(t/6)) === i)
-     b.style.setProperty('--played', Math.max(0, Math.min(100,(t/6-i)*100)) + '%')
-   })
+   const current = chapterIndex(t)
+   if (current !== activeChapter) {
+     activeChapter = current
+     chapters.forEach((b,i) => {
+       b.setAttribute('aria-pressed', i === current)
+       instructions[i].setAttribute('aria-hidden', i !== current)
+     })
+   }
+   const view = t < 12 ? 'Tiangong 3.0 · Head' : t < 15 ? 'AgileX · Front' : 'AgileX · Left wrist'
+   if (camera.textContent !== view) camera.textContent = view
+   chapters.forEach((b,i) => b.style.setProperty('--played', Math.max(0, Math.min(100,(t/chapterLength-i)*100)) + '%'))
  }
  reel.ontimeupdate = chapter
+ reel.onseeked = chapter
  reel.onplay = () => state(motion,true,'highlights')
  reel.onpause = () => state(motion,false,'highlights')
  motion.onclick = () => { reelWanted = reel.paused; reelPlayback() }
  reduced.onchange = () => { reelWanted = !reduced.matches; reelPlayback() }
  chapters.forEach((b,i) => b.onclick = () => {
-   reel.currentTime = i*6
+   reel.currentTime = i * chapterLength
    chapter()
    reelWanted = true
    reelPlayback()
@@ -70,7 +81,14 @@
    reel.pause()
    showClip([id, 'Real robots', title, '', detail])
  }
- $('#watch').onclick = () => openVideo('Real robot highlights', 'Tiangong 3.0 stacks blocks and solves an equation. AgileX PiPER plays the xylophone. Selected clips at accelerated speed.', 'robot-highlights')
+ const expandedInstruction = t => 'Instruction · ' + instructions[chapterIndex(t)].textContent
+ $('#watch').onclick = () => openVideo('Real robot highlights · Accelerated', expandedInstruction(0), 'robot-highlights')
+ player.addEventListener('timeupdate', () => {
+   if (player.src !== reel.src) return
+   const caption = $('#caption')
+   const text = expandedInstruction(player.currentTime)
+   if (caption.textContent !== text) caption.textContent = text
+ })
  dialog.addEventListener('close',reelPlayback)
  new IntersectionObserver(([entry]) => {
    reelVisible = entry.intersectionRatio >= 0.5

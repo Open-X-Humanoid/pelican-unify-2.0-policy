@@ -109,7 +109,7 @@ dialog .row{flex-wrap:nowrap;gap:8px}dialog h3{font-size:17px}dialog .circle{fle
 
 /* The film fills the stage, with the subject to the right of the title. */
 .hero{--film-scale:.77;position:relative;isolation:isolate;background:#070d16}
-.cinema{position:absolute;top:44%;right:0;transform:translateY(-50%) scale(var(--film-scale));transform-origin:65% 50%;height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
+.cinema{position:absolute;top:41%;right:0;transform:translateY(-50%) scale(var(--film-scale));transform-origin:65% 50%;height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
 .cinema video{display:block;width:100%;height:100%;object-fit:cover;object-position:25% 61%;filter:brightness(1.1)}
 .cinema:after{content:"";position:absolute;inset:-2px;background:
  linear-gradient(90deg,#070d16 0%,transparent 24.3%,transparent 84.7%,#070d16 100%),
@@ -122,7 +122,15 @@ h1{font-size:clamp(48px,5.98vw,88px)}
 .actions{gap:28px}
 .actions a{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:650}
 .actions a:hover{color:var(--mint)}
-.cue{display:flex;align-items:center;gap:24px;margin-top:clamp(48px,5.5vw,94px)}
+/* Stack captions in one grid cell so chapter changes never move the controls. */
+#instruction{display:grid;width:54%;margin:8px 0 0 auto;text-align:center;row-gap:6px}
+#instruction small{font-size:11px;letter-spacing:2px}
+#instruction p{grid-area:2/1;align-self:center;font-size:clamp(15px,1.28vw,19px);font-weight:600;line-height:1.45;text-wrap:balance;color:#f6f9ff}
+#instruction [aria-hidden=true]{visibility:hidden}
+#instruction p span{display:block}
+#instruction b{color:var(--chip,var(--mint));font-weight:750;white-space:nowrap}
+#instruction .equation{letter-spacing:.035em}
+.cue{display:flex;align-items:center;gap:24px;margin-top:20px}
 .camera{margin-left:auto;display:flex;align-items:center;gap:10px;color:#e1e9f3;font:11px/1.4 var(--mono);letter-spacing:1.45px;text-transform:uppercase}
 .camera svg{color:var(--mint)}
 #motion{border-color:#fff6;background:transparent;flex:none}
@@ -159,9 +167,9 @@ h1{font-size:clamp(48px,5.98vw,88px)}
 .sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
 .sequence button{font-size:14px;font-weight:620;color:var(--muted);border-radius:7px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 0}
 .sequence button:before{content:'';width:11px;height:11px;border-radius:3px;background:var(--chip)}
-.sequence [data-color=Purple]{--chip:#b799fe}
-.sequence [data-color=Green]{--chip:#8fe286}
-.sequence [data-color=Yellow]{--chip:#f9da55}
+[data-color=Purple]{--chip:#b799fe}
+[data-color=Green]{--chip:#8fe286}
+[data-color=Yellow]{--chip:#f9da55}
 .sequence [data-color=Orange]{--chip:#ff925d}
 .sequence [data-color=Blue]{--chip:#91cdfb}
 .sequence button:hover,.sequence [aria-current=true]{background:#ffffff0b;color:white;border-color:var(--rule)}
@@ -194,22 +202,22 @@ h1{font-size:clamp(48px,5.98vw,88px)}
  .camera{font-size:10px}.cue{gap:16px}
 }
 @media(max-width:760px){
- .stage{padding:38px 0 22px}.intro p{max-width:450px;font-size:16px}
- .hero{--film-height:calc(56.25vw * var(--film-scale))}
- .cinema{inset:auto 0 56px;margin-inline:auto;transform:none;width:calc(100% * var(--film-scale));height:var(--film-height)}
+ .hero{display:grid;grid-template-columns:5% 45px 1fr 5%;padding:38px 0 22px}
+ .stage,.cue{display:contents}
+ .intro{grid-area:1/2/2/4}.intro p{max-width:450px;font-size:16px}
+ .cinema{grid-area:2/1/3/5;position:relative;inset:auto;margin:22px auto 0;transform:none;width:calc(100% * var(--film-scale));height:auto;aspect-ratio:16/9}
  .cinema:after{background:linear-gradient(90deg,#070d16,transparent 14.4% 85.6%,#070d16),linear-gradient(0deg,#070d16,transparent 18.9% 81.1%,#070d16),radial-gradient(ellipse 65% 66% at center,transparent 58.6%,#070d16 100%)}
 
- .cue{margin-top:calc(var(--film-height) + 25px);gap:13px;position:relative}
- #chapters{width:auto;flex:1}
- #motion{width:32px;height:32px}
- .camera{position:absolute;bottom:calc(100% + 13px);right:0;letter-spacing:1px;font-size:9px;gap:6px}
+ #instruction{grid-area:3/2/4/4;width:100%;margin:12px 0 22px}
+ #chapters{grid-area:4/3;width:auto;align-self:center}
+ #motion{grid-area:4/2;width:32px;height:32px}
+ .camera{grid-area:2/2/3/4;align-self:end;letter-spacing:1px;font-size:9px;gap:6px}
  .camera svg{width:14px;height:14px}
  .actions a{font-size:13px;padding:0 2px}
  h1{font-size:clamp(45px,12.8vw,72px);margin:16px 0 20px}
  #flow{width:145%;top:0;left:-21%;height:50%;opacity:.4}
  .reel{margin-top:32px}.screen{border-radius:12px}
  .actions{margin-top:20px;gap:10px}.actions>*{padding:0 16px;font-size:13px}
- #motion{width:32px;height:32px;bottom:10px;right:10px}
  #robots{padding-top:42px}.block>.eyebrow{margin-bottom:12px}
  #robots .row{gap:15px}#comparison{font-size:15px;margin:16px 0 24px}
  #pair{grid-template-columns:1fr;gap:20px}

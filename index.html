@@ -9,10 +9,10 @@
 <meta property="og:image" content="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/assets/banner.png">
 <link rel="icon" href="site/x-humanoid.png">
 <link rel="preload" href="site/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/style.css?v=hero-light">
+<link rel="stylesheet" href="site/style.css?v=instructions">
 <script defer src="site/wave.js?v=cinema"></script>
 <script defer src="site/page.js?v=recovery"></script>
-<script defer src="site/robots.js?v=cinema"></script>
+<script defer src="site/robots.js?v=instructions"></script>
 <script defer src="site/recovery.js"></script>
 </head>
 <body>
@@ -31,7 +31,7 @@
 <main>
 <section class="hero" aria-labelledby="model">
  <div class="cinema">
-  <video id="highlights" muted playsinline loop preload="metadata" width="1152" height="648" poster="site/posters/robot-highlights.jpg?v=2" src="assets/videos/robot-highlights.mp4?v=2" aria-label="Accelerated highlights of block stacking, equation solving and xylophone playing"></video>
+  <video id="highlights" muted playsinline loop preload="metadata" width="1152" height="648" poster="site/posters/robot-highlights.jpg?v=2" src="assets/videos/robot-highlights.mp4?v=2" aria-label="Accelerated highlights of block stacking, equation solving and xylophone playing" aria-describedby="instruction"></video>
  </div>
  <canvas id="flow" aria-hidden="true"></canvas>
  <div class="wrap stage">
@@ -43,6 +43,12 @@
     <button class="primary" id="watch"><svg><use href="#play"/></svg>Watch highlights</button>
     <a href="#robots">Explore demos<svg class="down"><use href="#arrow"/></svg></a>
    </div>
+  </div>
+  <div id="instruction">
+   <small>Instruction</small>
+   <p>Stack three blocks on the black disc. <span><b data-color="Purple">Purple</b> on the bottom, <b data-color="Green">green</b> in the middle, <b data-color="Yellow">yellow</b> on top.</span></p>
+   <p aria-hidden="true">Find the missing digit in <b class="equation">9 + 8 = □7</b>. <span>Place its block in the yellow circle just left of the 7.</span></p>
+   <p aria-hidden="true">Hold the mallet with your <b>left gripper</b>. <span>Strike the xylophone bars one by one, from <b>left to right</b>.</span></p>
   </div>
   <div class="cue">
    <button id="motion" class="circle" aria-label="Play highlights"><svg><use href="#play"/></svg></button>
