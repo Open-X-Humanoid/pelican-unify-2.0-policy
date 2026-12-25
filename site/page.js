@@ -12,7 +12,7 @@ const clips=[
  ['nesting-dolls','Generalization','Sorting nesting dolls','00:32','The robot orders red nesting dolls by size on a textured tabletop.']
 ]
 const $=s=>document.querySelector(s)
-const dialog=$('dialog'),player=$('video')
+const dialog=$('dialog'),player=$('dialog video')
 function showClip([id,category,title,duration,caption]){
  $('#clipTitle').textContent=title
  $('#caption').textContent=caption
@@ -26,7 +26,7 @@ dialog.onclick=e=>{if(e.target===dialog&&e.clientX!==undefined){
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
 }}
 dialog.onclose=()=>{player.pause();player.removeAttribute('src');player.load()}
-$('#watch').onclick=()=>showClip(clips[0])
+
 let current='All', expanded=false
 const expand=$('#expand')
 function gallery(){
@@ -39,7 +39,7 @@ function gallery(){
    const [id,category,title,time]=clip
    const el=document.createElement('button')
    el.className='tile'
-   el.innerHTML='<span class="shot"><img alt="" src="site/posters/'+id+'.jpg"><span class="circle"><svg><use href="#play"/></svg></span><span class="time">'+time+'</span></span><span class="meta">'+category+'</span><span class="title">'+title+'</span>'
+   el.innerHTML='<span class="shot"><img alt="" loading="lazy" src="site/posters/'+id+'.jpg"><span class="circle"><svg><use href="#play"/></svg></span><span class="time">'+time+'</span></span><span class="meta">'+category+'</span><span class="title">'+title+'</span>'
    el.onclick=()=>showClip(clip)
    return el
  }))

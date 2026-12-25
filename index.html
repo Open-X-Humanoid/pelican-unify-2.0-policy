@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pelican-Unify 2.0 Policy · X-Humanoid</title>
-<meta name="description" content="Watch Pelican-Unify 2.0 Policy recover from missed grasps and manipulate objects in changing scenes. Explore its visual memory, action generation and RoboExam results.">
+<meta name="description" content="Watch real robots play a xylophone, stack blocks and complete equations. Compare camera views, explore simulation runs and see how Pelican-Unify 2.0 Policy plans from visual memory.">
 <meta name="theme-color" content="#070c14">
 <meta property="og:image" content="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/assets/banner.png">
 <link rel="icon" href="site/x-humanoid.png">
 <link rel="preload" href="site/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/style.css">
-<script defer src="site/wave.js"></script>
-<script defer src="site/page.js"></script>
+<link rel="stylesheet" href="site/style.css?v=robots">
+<script defer src="site/wave.js?v=robots"></script>
+<script defer src="site/page.js?v=robots"></script>
+<script defer src="site/robots.js"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -22,28 +23,66 @@
 </svg>
 <header id="top"><div class="wrap bar">
  <a href="#top" class="brand"><img src="site/x-humanoid.png" alt="" width="34" height="34">X-Humanoid</a>
- <nav id="nav" aria-label="Page sections"><a href="#demos">Demos</a><a href="#method">Architecture</a><a href="#results">Benchmarks</a><a href="#training">Training</a></nav>
+ <nav id="nav" aria-label="Page sections"><a href="#robots">Real robots</a><a href="#demos">Simulation</a><a href="#method">Architecture</a><a href="#results">Benchmarks</a><a href="#training">Training</a></nav>
  <a class="github" href="https://github.com/Open-X-Humanoid/pelican-unify-2.0-policy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.11.79-.25.79-.55v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.11-.74.41-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.47.11-3.06 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.06.79 2.15v3.18c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub<svg class="small"><use href="#arrow"/></svg></a>
  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></header>
 <main>
-<section class="hero">
+<section class="hero" aria-labelledby="model">
+ <canvas id="flow" aria-hidden="true"></canvas>
  <div class="wrap stage">
-  <div class="art">
-   <canvas id="flow" aria-hidden="true"></canvas>
-   <a href="#think" class="node n1">Think</a><a href="#plan" class="node n2">Plan</a><a href="#execute" class="node n3">Execute</a>
-   <button id="motion" class="circle" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
-  </div>
   <div class="intro">
-   <div class="eyebrow">Embodied intelligence</div>
-   <h1>Pelican-Unify<br>2.0 <span>Policy</span></h1>
-   <p>A bimanual robot policy that uses visual memory to plan its next move and recover from missed grasps.</p>
-   <div class="actions"><button class="primary" id="watch"><svg><use href="#play"/></svg>Watch demo</button><a class="secondary" href="#method">Explore architecture<svg class="down"><use href="#arrow"/></svg></a></div>
+   <div class="eyebrow">Bimanual manipulation</div>
+   <h1 id="model">Pelican-Unify<br>2.0 <span>Policy</span></h1>
+   <p>A robot policy that turns language and visual memory into coordinated actions, from stacking blocks in order to playing a xylophone.</p>
+   <div class="actions">
+    <button class="primary" id="watch"><svg><use href="#play"/></svg>Watch highlights</button>
+    <a class="secondary" href="#robots">Explore demos<svg class="down"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+  <div class="reel">
+   <div class="screen">
+    <video id="highlights" muted playsinline loop preload="metadata" width="1152" height="648" poster="site/posters/robot-highlights.jpg" src="assets/videos/robot-highlights.mp4" aria-label="Accelerated highlights of xylophone playing, block stacking and equation solving"></video>
+    <span class="camera" id="camera">AgileX · Front</span>
+    <button id="motion" class="circle" aria-label="Play highlights"><svg><use href="#play"/></svg></button>
+   </div>
+   <div id="chapters" role="group" aria-label="Jump to a highlight">
+    <button aria-pressed="true"><span>01</span>Xylophone</button>
+    <button aria-pressed="false"><span>02</span>Stacking</button>
+    <button aria-pressed="false"><span>03</span>Equations</button>
+   </div>
   </div>
  </div>
 </section>
+<section class="block wrap" id="robots" aria-labelledby="real-title">
+ <span class="jump" id="stacking"></span><span class="jump" id="equations"></span><span class="jump" id="xylophone"></span>
+ <div class="eyebrow">Real robots</div>
+ <div class="row">
+  <h2 id="real-title">Side by side</h2>
+  <div class="switch" id="tasks" role="group" aria-label="Select a real-world task">
+   <button data-task="stacking" aria-pressed="true">Block stacking</button>
+   <button data-task="equations" aria-pressed="false">Equations</button>
+   <button data-task="xylophone" aria-pressed="false">Xylophone</button>
+  </div>
+ </div>
+ <p id="comparison" aria-live="polite"></p>
+ <div id="surfaces" role="group" aria-label="Table surface" hidden>
+  <button data-scene="grid" aria-pressed="true">Gray grid</button>
+  <button data-scene="checks" aria-pressed="false">Green checks</button>
+  <button data-scene="print" aria-pressed="false">Geometric print</button>
+ </div>
+ <div id="pair"></div>
+ <div class="transport">
+  <button class="circle" aria-label="Play both clips" id="sync"><svg><use href="#play"/></svg></button>
+  <input type="range" min="0" max="10" step="0.01" value="0" aria-label="Seek both clips" id="scrub">
+  <span id="clock">0:00 / 0:10</span>
+  <button id="restart" aria-label="Replay both clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .7 6"/></svg></button>
+ </div>
+ <p id="play-error" role="status" hidden></p>
+ <p class="note" id="context"></p>
+</section>
 <section class="block wrap" id="demos">
- <div class="row"><h2>Policy in action</h2><div class="switch" id="filters" role="group" aria-label="Filter demonstrations"></div></div>
+ <div class="row"><h2>Simulation gallery</h2><div class="switch" id="filters" role="group" aria-label="Filter demonstrations"></div></div>
  <div class="gallery" id="gallery"></div>
  <div class="more"><button class="secondary" id="expand" aria-expanded="false" aria-controls="gallery">Show all 11 demos</button></div>
  <p class="note">Selected simulation runs across policy variants. Recovery clips show synchronized head and wrist views with playback annotations.</p>

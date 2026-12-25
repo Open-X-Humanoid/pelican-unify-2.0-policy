@@ -1,10 +1,9 @@
-// The ribbon is decorative. Its three links follow the inference stages.
+// Draw the brand ribbon once per resize. The footage is the only moving layer.
 (() => {
- const canvas=document.querySelector('#flow'), button=document.querySelector('#motion')
- const ctx=canvas.getContext('2d'), base=document.createElement('canvas')
- const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const canvas=document.querySelector('#flow')
+ const ctx=canvas.getContext('2d')
  const {sin,cos,PI}=Math
- let w,h,phase=0,last=0,frame,visible=false,paused=motion.matches
+ let w,h
  function point(u,v,layer=0){
    const envelope=sin(Math.min(1,Math.max(0,u))*PI)**.6
    const a=(u-.23)*PI*3.06
@@ -16,9 +15,9 @@
  function drawBase(){
    w=canvas.clientWidth; h=canvas.clientHeight
    const scale=Math.min(devicePixelRatio||1,2)
-   base.width=canvas.width=w*scale;base.height=canvas.height=h*scale
-   const c=base.getContext('2d')
-   c.scale(scale,scale); ctx.setTransform(scale,0,0,scale,0,0)
+   canvas.width=w*scale; canvas.height=h*scale
+   const c=ctx
+   c.scale(scale,scale)
    let seed=123
    function random(){seed=seed*16807%2147483647;return seed/2147483647}
    for(let x=6;x<w;x+=26)for(let y=10;y<h;y+=26){
@@ -52,39 +51,6 @@
        c.fillRect(x+(random()-.5)*spread,y+(random()-.5)*spread*2,radius,radius)
      }
    }
-   c.globalAlpha=1
-   c.strokeStyle='#90fff788';c.setLineDash([3,5]);c.lineWidth=1
-   c.beginPath();c.moveTo(w*.05,h*.91);c.quadraticCurveTo(w*.14,h*.9,w*.26,h*.68)
-   c.bezierCurveTo(w*.36,h*.49,w*.44,h*.13,w*.54,h*.22)
-   c.bezierCurveTo(w*.67,h*.32,w*.67,h*.56,w*.77,h*.6);c.quadraticCurveTo(w*.93,h*.68,w*1.1,h*.22);c.stroke()
-   paint()
  }
- function paint(){
-   ctx.clearRect(0,0,w,h)
-   ctx.drawImage(base,0,0,w,h)
-   ctx.globalCompositeOperation='lighter'
-   for(let i=0;i<76;i++){
-     const u=(i*.618+phase*(1+i%5*.17))%1.08,v=sin(i*3.21)
-     const [x,y]=point(u,v,i%3===0?1:0)
-     const gradient=ctx.createRadialGradient(x,y,0,x,y,6)
-     gradient.addColorStop(0,'#d3fffccc');gradient.addColorStop(.24,'#83deff65');gradient.addColorStop(1,'#45d9ff00')
-     ctx.fillStyle=gradient;ctx.fillRect(x-6,y-6,12,12)
-   }
-   ctx.globalCompositeOperation='source-over'
- }
- function tick(t){
-   if(t-last>=33){phase+=Math.min(60,t-last)*.000065;last=t;paint()}
-   frame=requestAnimationFrame(tick)
- }
- function update(){
-   cancelAnimationFrame(frame)
-   button.setAttribute('aria-label',paused?'Play animation':'Pause animation')
-   button.querySelector('use').setAttribute('href',paused?'#play':'#pause')
-   if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
- }
- button.onclick=()=>{paused=!paused;update()}
- document.addEventListener('visibilitychange',update)
- motion.onchange=()=>{paused=motion.matches;update()}
  new ResizeObserver(drawBase).observe(canvas)
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(canvas)
 })()
