@@ -110,7 +110,7 @@ dialog .row{flex-wrap:nowrap;gap:8px}dialog h3{font-size:17px}dialog .circle{fle
 /* The film fills the stage, with the subject to the right of the title. */
 .hero{--film-scale:.77;position:relative;isolation:isolate;background:#070d16}
 .cinema{position:absolute;top:44%;right:0;transform:translateY(-50%) scale(var(--film-scale));transform-origin:65% 50%;height:min(100%,42vw);width:min(68%,calc(50% + 274px));z-index:-2}
-.cinema video{display:block;width:100%;height:100%;object-fit:cover;object-position:25% 61%}
+.cinema video{display:block;width:100%;height:100%;object-fit:cover;object-position:25% 61%;filter:brightness(1.1)}
 .cinema:after{content:"";position:absolute;inset:-2px;background:
  linear-gradient(90deg,#070d16 0%,transparent 24.3%,transparent 84.7%,#070d16 100%),
  linear-gradient(0deg,#070d16 0%,transparent 21.6%,transparent 77.5%,#070d16 100%),
