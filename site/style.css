@@ -11,15 +11,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 svg{width:19px;height:19px;flex:none}.symbols,#menu{display:none}
 [hidden]{display:none!important}
 .wrap{width:min(86.5%,1260px);margin:auto}
-.row,.bar,.brand,nav,.github,.primary,.secondary,.actions,.switch,.eyebrow,.circle,.diagram span{display:flex;align-items:center}
+.row,.bar,.brand,nav,.project-links,.project-links a,.primary,.secondary,.actions,.switch,.eyebrow,.circle,.diagram span{display:flex;align-items:center}
 .row,.bar{justify-content:space-between;gap:20px;flex-wrap:wrap}
 header{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-.bar{height:80px;flex-wrap:nowrap}
+.bar{height:80px;flex-wrap:nowrap;white-space:nowrap}
 .brand{gap:10px;font-size:21px;letter-spacing:-.85px;font-weight:800}
-nav{gap:clamp(20px,3vw,50px);font-size:14px;color:#c2cbd8;font-weight:600}
+nav{gap:clamp(16px,1.6vw,28px);font-size:14px;color:#c2cbd8;font-weight:600}
 nav a:hover,footer a:hover{color:var(--mint)}
-.github,.secondary,.primary{border:1px solid #ffffff42;border-radius:100px;gap:10px;height:50px;justify-content:center;padding:0 23px;font-weight:700;font-size:14px}
-.github{height:40px;padding:0 16px;font-size:14px}.github .small{width:14px;height:14px}
+.project-links a,.secondary,.primary{border:1px solid #ffffff42;border-radius:100px;gap:10px;height:50px;justify-content:center;padding:0 23px;font-weight:700;font-size:14px}
+.project-links{gap:9px}
+.project-links a{height:40px;padding:0 14px;gap:7px;font-size:13px}
+.project-links img{object-fit:contain;border-radius:4px}
 .hero{overflow:hidden;border-bottom:1px solid var(--rule)}
 .eyebrow,small,.meta{font:500 12px/1.4 var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--mint)}
 .eyebrow{gap:13px}.eyebrow:before{content:"";height:1px;width:34px;background:currentColor}
@@ -32,7 +34,7 @@ p{color:var(--muted)}
 .actions{margin-top:34px;gap:14px;flex-wrap:wrap}
 .primary{background:var(--mint);color:#03151a;border-color:transparent}
 .primary:hover{background:#b5ffed}.primary svg{width:16px;height:16px}
-.github:hover,.secondary:hover,.circle:hover{background:#ffffff12;border-color:#ffffff80}
+.project-links a:hover,.secondary:hover,.circle:hover{background:#ffffff12;border-color:#ffffff80}
 .down{transform:rotate(135deg);width:16px}
 .circle{border-radius:100%;width:38px;height:38px;justify-content:center;border:1px solid #ffffff38;background:#0d1624b5}
 .block{padding:78px 0;border-bottom:1px solid var(--rule)}
@@ -86,14 +88,24 @@ dialog h3{font-size:20px;margin:0}dialog video{display:block;width:100%;max-heig
 .gallery{grid-template-columns:1fr 1fr}
 .steps{gap:3%}
 }
-@media(max-width:1160px){
-nav{gap:18px;font-size:13px}
+@media(max-width:1320px){
+.bar{width:90%;gap:14px}
+.bar .brand{font-size:19px;gap:8px}
+nav{gap:15px;font-size:13px}
+.project-links{gap:7px}
+.project-links a{padding:0 11px;gap:6px;height:38px}
 }
-@media(max-width:980px){
-.bar{height:66px;gap:16px}.brand{font-size:18px;gap:7px}.brand img{width:28px;height:28px}
-.github{margin-left:auto;font-size:12px;padding:0 11px;gap:6px;height:34px}.github svg{width:15px}
+@media(max-width:1150px){
+.bar{height:66px;gap:12px}.bar .brand{font-size:18px;gap:7px}.brand img{width:28px;height:28px}
+.project-links{margin-left:auto}
 nav{display:none;position:absolute;top:100%;left:0;right:0;background:#0e1724;box-shadow:0 30px 50px #0006;padding:18px 5%;font-size:16px}
-nav.open{display:grid}#menu{display:flex}
+nav.open{display:grid}#menu{display:grid;place-items:center;width:36px;height:38px;margin-right:-8px}
+}
+@media(max-width:640px){
+.bar{gap:8px}
+.project-links{gap:6px}
+.project-links a{width:36px;height:36px;padding:0}
+.project-links span{display:none}
 }
 @media(max-width:760px){
 .eyebrow{font-size:10px}
@@ -234,7 +246,8 @@ h1{font-size:clamp(48px,5.98vw,88px)}
 }
 @media(max-width:360px){
  #chapters button span{display:none}.actions>*{padding:0 8px}
- .bar{gap:8px}.github{padding:0 8px}.github .small{display:none}
+ .bar .brand{font-size:16px;gap:5px}
+ .project-links{gap:4px}.project-links a{width:34px;height:34px}
 }
 
 /* Grasp recovery */
