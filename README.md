@@ -54,7 +54,7 @@ Official RoboDojo results for **Pelican-Unify 2.0 Nano Preview** are pending.
 
 ## Grasp recovery
 
-Watch the object when the fingers first close. In each example, the same hand makes a second attempt on the same object. Select a preview to see the synchronized wrist view at normal speed.
+Watch the object when the fingers first close. In each example, the same hand makes a second attempt on the same object. Select a preview for the synchronized wrist view, or [jump to the miss, retry or lift on the project page](https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#recovery).
 
 <p align="center">
   <a href="assets/videos/classify-objects-2413.mp4"><img src="assets/previews/classify-objects-2413.webp" width="100%" alt="Head and right wrist views of a missed grasp, a second approach and a successful placement in the red tray."></a>

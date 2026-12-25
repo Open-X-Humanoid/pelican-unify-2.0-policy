@@ -1,19 +1,21 @@
 const clips=[
- ['classify-objects-2413','Recovery','Sorting objects','00:06','The right gripper tips the object over, approaches it again and places it in the red tray.'],
  ['fold-clothes','Generalization','Folding a plaid shirt','00:12','Both arms fold a plaid shirt on a pink wood-grain table surrounded by distractors.'],
  ['between-references','RoboExam','Placing an object between landmarks','00:09','Visual variation. The right arm places the figure between a cylinder and a bowl on a clear table (left) and a cluttered one (right).'],
  ['stack-bowls','Generalization','Stacking bowls','00:24','The arms stack three blue bowls on a patterned surface.'],
- ['organize-table-955','Recovery','Regrasping a figurine','00:14','The left gripper returns to the green figurine beside the keyboard and adjusts its angle.'],
  ['press-by-number','RoboExam','Pressing buttons by number','00:16','Behavioral variation. Compare the sequence of button presses for cards 1 and 9 (left) with cards 5 and 3 (right).'],
- ['general-pickup-065','Recovery','Lifting a toppled object','00:07','The brown object falls over. The left gripper changes its approach and picks it up.'],
  ['laptop-and-headphones','Generalization','Storing headphones and a laptop','00:20','The robot handles blue headphones and a laptop on a bright pink desk.'],
  ['button-colors','RoboExam','Setting button colors','00:09','Instruction variation. The button layout stays the same, but the new color pattern changes which arm moves first.'],
- ['fill-pen-holder-105','Recovery','Picking up a pen','00:06','The fingers close without the pen. The same hand realigns with the pen and lifts it toward the holder.'],
- ['nesting-dolls','Generalization','Sorting nesting dolls','00:32','The robot orders red nesting dolls by size on a textured tabletop.']
+ ['nesting-dolls','Generalization','Sorting nesting dolls','00:32','The robot orders red nesting dolls by size on a textured tabletop.'],
+ ['classify-objects-2413','Recovery','Sorting objects','00:06','The right gripper tips the object over, approaches it again and places it in the red tray.'],
+ ['organize-table-955','Recovery','Regrasping a figurine','00:14','The left gripper returns to the green figurine beside the keyboard and adjusts its angle.'],
+ ['general-pickup-065','Recovery','Lifting a toppled object','00:07','The brown object falls over. The left gripper changes its approach and picks it up.'],
+ ['fill-pen-holder-105','Recovery','Picking up a pen','00:06','The fingers close without the pen. The same hand realigns with the pen and lifts it toward the holder.']
 ]
 const $=s=>document.querySelector(s)
 const dialog=$('dialog'),player=$('dialog video')
 function showClip([id,category,title,duration,caption]){
+ $('#retry-open video')?.pause()
+ player.playbackRate=1
  $('#clipTitle').textContent=title
  $('#caption').textContent=caption
  player.src='assets/videos/'+id+'.mp4'+(id==='robot-highlights'?'?v=2':'')
