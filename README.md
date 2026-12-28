@@ -11,7 +11,7 @@
   <a href="#grasp-recovery">Recovery</a> &nbsp; · &nbsp;
   <a href="#scene-generalization">Generalization</a> &nbsp; · &nbsp;
   <a href="#roboexam">RoboExam</a> &nbsp; · &nbsp;
-  <a href="#training">Training</a>
+  <a href="#data-pipeline">Data pipeline</a>
 </p>
 
 **Pelican-Unify 2.0 Policy** turns a language instruction and live camera views into actions for two robot arms. It keeps a visual record of the starting scene and recent movements so it can plan the next step from what actually happened.
@@ -130,15 +130,15 @@ Both scenes start with two pink buttons. The requested color pattern changes whi
 
 </details>
 
-## Training
+## Data pipeline
 
-### Joint video and action pretraining
+### From demonstrations to training targets
 
-We use the same manipulation sequence to ask three questions. What happened? What should the robot do next? Which motions would carry out that plan?
+The pipeline checks camera stability and grasp visibility, aligns egocentric hand motion with a shared end-effector representation, and annotates subtasks with refined temporal boundaries.
 
-[![Pretraining alternates language and execution updates. The figure shows supervision for understanding, planning and execution, along with the attention masks.](assets/figures/pretraining.png)](assets/figures/pretraining.png)
+[![Quality control, egocentric processing and subtask annotation prepare training targets.](assets/figures/data-pipeline.png)](assets/figures/data-pipeline.png)
 
-The language model learns to describe past actions and plan future ones. During execution training, the diffusion transformer receives the plan, observations and history, then learns to predict video and actions together through flow matching. A stop-gradient at the language interface keeps the execution loss from updating the language model.
+These signals support language, video and action learning. During execution training, the diffusion transformer predicts video and actions together through flow matching. A stop-gradient at the language interface keeps the execution loss from updating the language model.
 
 ---
 
