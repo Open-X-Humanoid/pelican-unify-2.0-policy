@@ -75,7 +75,6 @@
  <li><strong>22,600 h</strong><span>1.81 million human and robot recordings</span></li>
  <li><strong>1st of 8</strong><span>RoboQuiz Simulation Deployment</span></li>
  <li><strong>56.1%</strong><span>RoboTwin mean success</span></li>
- <li><strong>28.33%</strong><span>RoboDojo success, local evaluation</span></li>
 </ul>
 <section class="block wrap" id="robots" aria-labelledby="real-title">
  <span class="jump" id="stacking"></span><span class="jump" id="equations"></span><span class="jump" id="xylophone"></span>
@@ -148,7 +147,7 @@
 </section>
 <section class="block wrap" id="results">
  <div class="eyebrow">Benchmarks</div><div class="row"><h2>Evaluation results</h2>
- <div class="switch" id="bench" role="group" aria-label="Select a benchmark"><button aria-pressed="true" aria-controls="quiz">RoboQuiz</button><button aria-pressed="false" aria-controls="twin">RoboTwin</button><button aria-pressed="false" aria-controls="dojo">RoboDojo</button></div></div>
+ <div class="switch" id="bench" role="group" aria-label="Select a benchmark"><button aria-pressed="true" aria-controls="quiz">RoboQuiz</button><button aria-pressed="false" aria-controls="twin">RoboTwin</button></div></div>
  <div id="quiz"><h3>RoboQuiz 1.0 <small>Simulation Deployment · CK17451</small></h3>
  <p class="lead">First of eight policies on both score and success rate: score 25.1, success rate 26.33%.</p>
  <div class="scroll"><table><thead><tr><th>Setting</th><th>Successes / scored</th><th>Reported SR</th><th>Subtask score</th></tr></thead>
@@ -174,18 +173,6 @@
  <tr><th>EgoScale</th><td>33.8%</td><td>2.6%</td><td>18.2%</td></tr>
  </tbody></table></div>
  <p class="note">Pelican-Unify 2.0 completes 442 of 500 Clean trials and 119 of 500 Randomized trials. DreamZero is highest on Randomized scenes, at 26.0%.</p></div>
- <div id="dojo" hidden><h3>RoboDojo</h3>
- <p class="lead">Local evaluation across 42 tasks and 6,300 trials. Overall progress score 34.87 and success rate 28.33%, without decoding an explicit plan at execution.</p>
- <div class="scroll"><table><thead><tr><th>Category</th><th>Direct score</th><th>Direct SR</th><th>+ Subtask score</th><th>+ Subtask SR</th></tr></thead>
- <tbody>
- <tr><th>Generalization</th><td>27.06</td><td>21.28%</td><td>29.96</td><td>23.06%</td></tr>
- <tr><th>Precision</th><td>39.32</td><td>31.25%</td><td>41.04</td><td>32.50%</td></tr>
- <tr><th>Long horizon</th><td>45.17</td><td>28.17%</td><td>47.32</td><td>30.75%</td></tr>
- <tr><th>Memory</th><td>45.11</td><td>44.89%</td><td>54.36</td><td>54.11%</td></tr>
- <tr><th>Open-ended</th><td>1.65</td><td>1.25%</td><td>1.66</td><td>1.25%</td></tr>
- <tr class="ours"><th>Overall</th><td>31.66</td><td>25.37%</td><td>34.87</td><td>28.33%</td></tr>
- </tbody></table></div>
- <p class="note">Both policies start from the same pretrained checkpoint and see the same 3,500 demonstrations. Direct fine-tunes that checkpoint. + Subtask adds subtask pretraining first. The largest gain is on memory tasks. This is a local comparison, not an official leaderboard submission.</p></div>
 </section>
 <section class="block wrap" id="training">
  <div class="eyebrow">Data pipeline</div><h2>From demonstrations to training targets</h2>

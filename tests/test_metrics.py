@@ -36,10 +36,13 @@ def test_complete_native_benchmark():
         )
 
 
-def test_readme_reports_current_policy():
+def test_model_card_omits_robodojo_scores():
     data = json.loads((RESULTS / "robodojo.json").read_text())
-    row = (
-        f"| {data['model']} | **{data['score']:.2f} ± {data['score_seed_std']:.2f}** | "
-        f"**{data['sr']:.2f}% ± {data['sr_seed_std']:.2f} pp** | {data['completed_episodes']:,} |"
-    )
-    assert row in (ROOT / "README.md").read_text().splitlines()
+    card = (ROOT / "README.md").read_text()
+    score = f"{data['score']:.2f}"
+    success = f"{data['sr']:.2f}"
+    assert score not in card
+    assert success not in card
+    published = (RESULTS / "README.md").read_text()
+    assert f"**{score} ± {data['score_seed_std']:.2f}**" in published
+    assert f"**{success} ± {data['sr_seed_std']:.2f}**" in published

@@ -16,9 +16,9 @@
 
 **Pelican-Unify 2.0 Policy** learns bimanual manipulation from egocentric human video and robot demonstrations. A vision-language model describes the task and anticipates the next subtask. A diffusion transformer uses those representations to predict future video and both arms together.
 
-| **22,600 h** | **1st of 8** | **56.1%** | **28.33%** |
-|:--|:--|:--|:--|
-| 1.81 million human and robot recordings | RoboQuiz Simulation Deployment | RoboTwin mean success | RoboDojo success, local evaluation |
+| **22,600 h** | **1st of 8** | **56.1%** |
+|:--|:--|:--|
+| 1.81 million human and robot recordings | RoboQuiz Simulation Deployment | RoboTwin mean success |
 
 <p align="center">
   <a href="#real-robot-demos"><strong>Real robots</strong></a> &nbsp; · &nbsp;
@@ -66,7 +66,7 @@ Consider a desk with a mouse, a keyboard and an alarm clock. Once the mouse is o
 2. **Plan.** The model compares the latest views with that description and its earlier decisions. It names the next subtask and marks the start and goal.
 3. **Execute.** The diffusion transformer predicts the next video and 32 actions for each arm. New observations and the actions just taken inform the following plan.
 
-Qwen3.5-2B and a 7.4B diffusion transformer initialized from Cosmos3 share the task. Cosmos3-Nano supplies the video encoder and decoder. The diagram shows joint pretraining. Think, Plan, and Execute are the post-training procedure, with separate prompts on one vision-language model. The RoboDojo result below uses the pretrained representations without decoding an explicit plan.
+Qwen3.5-2B and a 7.4B diffusion transformer initialized from Cosmos3 share the task. Cosmos3-Nano supplies the video encoder and decoder. The diagram shows joint pretraining. Think, Plan, and Execute are the post-training procedure, with separate prompts on one vision-language model.
 
 ## Benchmarks
 
@@ -126,21 +126,6 @@ The vision-language model stays frozen. After 10,740 updates, the first 50 seeds
 | π<sub>0.5</sub> | 51.4% | 25.6% | 38.5% |
 | DreamZero | 42.6% | **26.0%** | 34.3% |
 | EgoScale | 33.8% | 2.6% | 18.2% |
-
-### RoboDojo
-
-A local evaluation covers 42 tasks, with 150 trials each and 6,300 trials in total. Pelican-Unify 2.0 reaches an overall progress score of **34.87** and a success rate of **28.33%**. Execution does not decode an explicit plan. This is not an official leaderboard submission.
-
-Subtask pretraining before fine-tuning raises the success rate from 25.37% to 28.33%. Both policies start from the same pretrained checkpoint and use the same 3,500 demonstrations. The largest gain is on memory tasks, from 44.89% to 54.11%.
-
-| Category | Direct score | Direct SR | + Subtask score | + Subtask SR |
-|:--|--:|--:|--:|--:|
-| Generalization | 27.06 | 21.28% | 29.96 | 23.06% |
-| Precision | 39.32 | 31.25% | 41.04 | 32.50% |
-| Long horizon | 45.17 | 28.17% | 47.32 | 30.75% |
-| Memory | 45.11 | 44.89% | 54.36 | 54.11% |
-| Open-ended | 1.65 | 1.25% | 1.66 | 1.25% |
-| **Overall** | **31.66** | **25.37%** | **34.87** | **28.33%** |
 
 ## Grasp recovery
 
