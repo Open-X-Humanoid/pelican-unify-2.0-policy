@@ -3,13 +3,27 @@
 </p>
 
 <p align="center">
-  <strong>Beijing Innovation Center of Humanoid Robotics (X-Humanoid)</strong><br>
-  <a href="https://github.com/Open-X-Humanoid/pelican-unify-2.0-policy"><strong>GitHub</strong></a> &nbsp; · &nbsp;
-  <a href="https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Policy"><strong>Hugging Face</strong></a> &nbsp; · &nbsp;
-  <a href="https://modelscope.cn/models/X-Humanoid/pelican-unify-2.0-policy"><strong>ModelScope</strong></a>
+  <strong>Beijing Innovation Center of Humanoid Robotics (X-Humanoid)</strong>
+</p>
+
+<p align="center">
+  <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/"><img src="site/pages.svg" width="18" height="18" alt="" valign="middle">&nbsp;&nbsp;<strong>Project page</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Policy"><img src="site/huggingface.svg" width="20" height="18" alt="" valign="middle">&nbsp;&nbsp;<strong>Hugging Face</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://modelscope.cn/models/X-Humanoid/pelican-unify-2.0-policy"><img src="site/modelscope.png" width="18" height="18" alt="" valign="middle">&nbsp;&nbsp;<strong>ModelScope</strong></a>
 </p>
 
 **Pelican-Unify 2.0 Policy** turns a language instruction and live camera views into actions for two robot arms. It keeps a visual record of the starting scene and recent movements so it can plan the next step from what actually happened.
+
+<p align="center">
+  <a href="#real-robot-demos"><strong>Real robots</strong></a> &nbsp; · &nbsp;
+  <a href="#architecture"><strong>Architecture</strong></a> &nbsp; · &nbsp;
+  <a href="#benchmarks"><strong>Benchmarks</strong></a> &nbsp; · &nbsp;
+  <a href="#grasp-recovery"><strong>Recovery</strong></a> &nbsp; · &nbsp;
+  <a href="#scene-generalization"><strong>Generalization</strong></a> &nbsp; · &nbsp;
+  <a href="#data-pipeline"><strong>Data pipeline</strong></a>
+</p>
 
 <p align="center">
   <a href="assets/teaser.png"><img src="assets/teaser.png" width="100%" alt="Pelican-Unify 2.0 pretraining data: 8,800 hours of egocentric video (39%) and 13,800 hours of robot demonstrations (61%), with the unified policy and its training targets."></a>
@@ -34,8 +48,9 @@ On the [project page](https://open-x-humanoid.github.io/pelican-unify-2.0-policy
 | **Block stacking** · Tiangong 3.0 | The purple stack starts with the left arm and the orange stack starts with the right. The red and green boxes mark the pick and placement targets. | [Purple → green → yellow](assets/videos/blocks-id.mp4) · [Orange → yellow → blue](assets/videos/blocks-ood.mp4) |
 | **Equations** · Tiangong 3.0 | Both examples need the block marked **1**. Its role changes from a missing addend to the tens digit of the answer. | [□ + 7 = 8](assets/videos/equation-id.mp4) · [9 + 8 = □7](assets/videos/equation-ood.mp4) |
 | **Xylophone** · AgileX PiPER | Follow the mallet from the front and left wrist across three table surfaces. | [Synchronized views](https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#xylophone) |
+| **Towel folding** | The same two folds appear in a new layout and with reworded instructions. A third clip starts after the first fold. | [Layout, wording and recovery](https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#towel) |
 
-## How it works
+## Architecture
 
 Consider a desk with a mouse, a keyboard and an alarm clock. Once the mouse is on its pad, the robot needs to switch to the keyboard. The first frame shows where everything started. Recent views show which part of the instruction the robot has already carried out.
 
@@ -49,41 +64,9 @@ Consider a desk with a mouse, a keyboard and an alarm clock. Once the mouse is o
 
 The three stages share Qwen3.5 weights and use different prompts. A Wan2.2 VAE encodes the first frame and recent visual history, which occupy separate positions before the current observation.
 
-## RoboDojo results
+## Benchmarks
 
-Official RoboDojo results for **Pelican-Unify 2.0 Nano Preview** are pending.
-
-## Grasp recovery
-
-Watch the object when the fingers first close. In each example, the same hand makes a second attempt on the same object. Select a preview for the synchronized wrist view, or [jump to the miss, retry or lift on the project page](https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#recovery).
-
-<p align="center">
-  <a href="assets/videos/classify-objects-2413.mp4"><img src="assets/previews/classify-objects-2413.webp" width="100%" alt="Head and right wrist views of a missed grasp, a second approach and a successful placement in the red tray."></a>
-  <br>
-  <strong>The first grasp tips the object over.</strong> The right gripper returns at a new angle and lifts it into the red tray.<br>
-  <a href="assets/videos/classify-objects-2413.mp4">Watch at normal speed</a>
-</p>
-
-| Desk organizer | Object pickup | Pen holder |
-|:---:|:---:|:---:|
-| [![The left hand returns to a green figurine beside the keyboard.](assets/previews/organize-table-955.webp)](assets/videos/organize-table-955.mp4) | [![A brown object topples and the left hand tries again.](assets/previews/general-pickup-065.webp)](assets/videos/general-pickup-065.mp4) | [![The left gripper changes its angle to pick up a white pen.](assets/previews/fill-pen-holder-105.webp)](assets/videos/fill-pen-holder-105.mp4) |
-| [Regrasp the figurine](assets/videos/organize-table-955.mp4) | [Lift the toppled object](assets/videos/general-pickup-065.mp4) | [Pick up the pen](assets/videos/fill-pen-holder-105.mp4) |
-
-These clips come from selected successful runs across policy variants. We added the stage labels for playback. The examples illustrate individual recoveries and do not measure how often the policy recovers.
-
-## Scene generalization
-
-The four successful runs below show changes in surface texture, object appearance and surrounding clutter. Select any accelerated preview for the full episode at normal speed.
-
-| Fold a plaid shirt | Stack blue bowls |
-|:---:|:---:|
-| [![The arms fold a plaid shirt on a pink wood-grain table.](assets/previews/fold-clothes.webp)](assets/videos/fold-clothes.mp4) | [![Blue bowls on a purple honeycomb surface among scattered objects.](assets/previews/stack-bowls.webp)](assets/videos/stack-bowls.mp4) |
-| **Store headphones and a laptop** | **Order nesting dolls by size** |
-| [![The robot stores blue headphones and a laptop on a bright pink desk.](assets/previews/laptop-and-headphones.webp)](assets/videos/laptop-and-headphones.mp4) | [![The left arm orders small red dolls on a mottled surface.](assets/previews/nesting-dolls.webp)](assets/videos/nesting-dolls.mp4) |
-
-## RoboExam
-
-### T3 results · CK17451
+### RoboExam · T3 results · CK17451
 
 | Setting | Successes / scored episodes | Reported SR ↑ | Subtask score ↑ |
 |:--|--:|--:|--:|
@@ -124,6 +107,38 @@ Both scenes start with two pink buttons. The requested color pattern changes whi
 [![The robot starts on opposite sides of the same two-button layout.](assets/previews/button-colors.webp)](assets/videos/button-colors.mp4)
 
 </details>
+
+### RoboDojo
+
+Official RoboDojo results for **Pelican-Unify 2.0 Nano Preview** are pending.
+
+## Grasp recovery
+
+Watch the object when the fingers first close. In each example, the same hand makes a second attempt on the same object. Select a preview for the synchronized wrist view, or [jump to the miss, retry or lift on the project page](https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#recovery).
+
+<p align="center">
+  <a href="assets/videos/classify-objects-2413.mp4"><img src="assets/previews/classify-objects-2413.webp" width="100%" alt="Head and right wrist views of a missed grasp, a second approach and a successful placement in the red tray."></a>
+  <br>
+  <strong>The first grasp tips the object over.</strong> The right gripper returns at a new angle and lifts it into the red tray.<br>
+  <a href="assets/videos/classify-objects-2413.mp4">Watch at normal speed</a>
+</p>
+
+| Desk organizer | Object pickup | Pen holder |
+|:---:|:---:|:---:|
+| [![The left hand returns to a green figurine beside the keyboard.](assets/previews/organize-table-955.webp)](assets/videos/organize-table-955.mp4) | [![A brown object topples and the left hand tries again.](assets/previews/general-pickup-065.webp)](assets/videos/general-pickup-065.mp4) | [![The left gripper changes its angle to pick up a white pen.](assets/previews/fill-pen-holder-105.webp)](assets/videos/fill-pen-holder-105.mp4) |
+| [Regrasp the figurine](assets/videos/organize-table-955.mp4) | [Lift the toppled object](assets/videos/general-pickup-065.mp4) | [Pick up the pen](assets/videos/fill-pen-holder-105.mp4) |
+
+These clips come from selected successful runs across policy variants. We added the stage labels for playback. The examples illustrate individual recoveries and do not measure how often the policy recovers.
+
+## Scene generalization
+
+The four successful runs below show changes in surface texture, object appearance and surrounding clutter. Select any accelerated preview for the full episode at normal speed.
+
+| Fold a plaid shirt | Stack blue bowls |
+|:---:|:---:|
+| [![The arms fold a plaid shirt on a pink wood-grain table.](assets/previews/fold-clothes.webp)](assets/videos/fold-clothes.mp4) | [![Blue bowls on a purple honeycomb surface among scattered objects.](assets/previews/stack-bowls.webp)](assets/videos/stack-bowls.mp4) |
+| **Store headphones and a laptop** | **Order nesting dolls by size** |
+| [![The robot stores blue headphones and a laptop on a bright pink desk.](assets/previews/laptop-and-headphones.webp)](assets/videos/laptop-and-headphones.mp4) | [![The left arm orders small red dolls on a mottled surface.](assets/previews/nesting-dolls.webp)](assets/videos/nesting-dolls.mp4) |
 
 ## Data pipeline
 
