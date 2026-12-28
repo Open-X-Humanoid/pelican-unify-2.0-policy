@@ -1,0 +1,33 @@
+# Local environments and editor files
+.venv/
+.venv-gpu/
+.env*
+.ipynb_checkpoints/
+.DS_Store
+
+# Python builds and tests
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Training data, model weights and run outputs
+wandb/
+runs/
+artifacts/
+outputs/
+*.npz
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.safetensors
+*.distcp
+*.log
+/pelican-weights/
+/checkpoints/

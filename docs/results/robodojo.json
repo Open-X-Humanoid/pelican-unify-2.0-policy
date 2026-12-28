@@ -1,0 +1,352 @@
+{
+  "completed_episodes": 6300,
+  "dimensions": {
+    "Generalization": {
+      "tasks": 12,
+      "completed_cells": 36,
+      "expected_cells": 36,
+      "complete": true,
+      "score": 30.261111111111102,
+      "score_seed_std": 0.49857822547076924,
+      "sr": 23.055555555555557,
+      "sr_seed_std": 0.15713484026367835,
+      "task_names": [
+        "stack_bowls",
+        "push_T",
+        "pack_objects_into_box",
+        "fold_clothes",
+        "hang_mugs",
+        "sweep_blocks",
+        "pour_liquid_into_cup",
+        "make_toast",
+        "arrange_largest_number",
+        "sort_nesting_dolls_by_size",
+        "store_laptop_and_headphones",
+        "stack_blocks"
+      ]
+    },
+    "Precision": {
+      "tasks": 8,
+      "completed_cells": 24,
+      "expected_cells": 24,
+      "complete": true,
+      "score": 40.44166666666666,
+      "score_seed_std": 0.4820024780941385,
+      "sr": 32.083333333333336,
+      "sr_seed_std": 0.7168604389202189,
+      "task_names": [
+        "fasten_screws",
+        "plug_in_charger",
+        "insert_tubes",
+        "pour_balls_into_vase",
+        "play_Xylophone",
+        "deposit_coin",
+        "insert_key",
+        "build_tower"
+      ]
+    },
+    "Long-Horizon": {
+      "tasks": 8,
+      "completed_cells": 24,
+      "expected_cells": 24,
+      "complete": true,
+      "score": 46.262499999999996,
+      "score_seed_std": 1.2294561805936814,
+      "sr": 29.0,
+      "sr_seed_std": 1.0801234497346435,
+      "task_names": [
+        "put_bottles_into_dustbin",
+        "fill_pen_holder",
+        "classify_objects",
+        "play_tic_tac_toe",
+        "fill_egg_holder",
+        "organize_table",
+        "make_kong",
+        "play_stacking_toy"
+      ]
+    },
+    "Memory": {
+      "tasks": 6,
+      "completed_cells": 18,
+      "expected_cells": 18,
+      "complete": true,
+      "score": 46.166666666666664,
+      "score_seed_std": 1.4530300397088456,
+      "sr": 45.88888888888889,
+      "sr_seed_std": 1.3966450099973937,
+      "task_names": [
+        "cover_blocks",
+        "match_and_pick_from_conveyor",
+        "swap_blocks",
+        "swap_T",
+        "press_by_number",
+        "imitate_sorting_sequence"
+      ]
+    },
+    "Open": {
+      "tasks": 8,
+      "completed_cells": 24,
+      "expected_cells": 24,
+      "complete": true,
+      "score": 2.0333333333333337,
+      "score_seed_std": 0.6880931784447674,
+      "sr": 1.1666666666666667,
+      "sr_seed_std": 0.6236095644623235,
+      "task_names": [
+        "align_blocks",
+        "general_pickup",
+        "stack_blocks_by_language",
+        "solve_equation",
+        "classify_objects_by_language",
+        "pick_from_conveyor_by_image",
+        "store_tools_in_toolbox",
+        "pour_by_language"
+      ]
+    }
+  },
+  "score": 33.033055555555556,
+  "score_seed_std": 0.37731773459447165,
+  "sr": 26.23888888888889,
+  "sr_seed_std": 0.42171021587440616,
+  "tasks": {
+    "align_blocks": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 0.0
+    },
+    "arrange_largest_number": {
+      "n": 150,
+      "sr": 4.666666666666667,
+      "score": 9.599999999999998
+    },
+    "build_tower": {
+      "n": 150,
+      "sr": 91.33333333333333,
+      "score": 93.53333333333333
+    },
+    "classify_objects": {
+      "n": 150,
+      "sr": 20.666666666666668,
+      "score": 31.133333333333344
+    },
+    "classify_objects_by_language": {
+      "n": 150,
+      "sr": 1.3333333333333333,
+      "score": 4.333333333333334
+    },
+    "cover_blocks": {
+      "n": 150,
+      "sr": 96.66666666666667,
+      "score": 97.16666666666666
+    },
+    "deposit_coin": {
+      "n": 150,
+      "sr": 22.666666666666668,
+      "score": 28.666666666666664
+    },
+    "fasten_screws": {
+      "n": 150,
+      "sr": 29.333333333333332,
+      "score": 57.99999999999999
+    },
+    "fill_egg_holder": {
+      "n": 150,
+      "sr": 2.0,
+      "score": 18.233333333333334
+    },
+    "fill_pen_holder": {
+      "n": 150,
+      "sr": 18.666666666666668,
+      "score": 40.199999999999996
+    },
+    "fold_clothes": {
+      "n": 150,
+      "sr": 18.666666666666668,
+      "score": 21.733333333333327
+    },
+    "general_pickup": {
+      "n": 150,
+      "sr": 7.333333333333333,
+      "score": 7.333333333333333
+    },
+    "hang_mugs": {
+      "n": 150,
+      "sr": 14.0,
+      "score": 26.466666666666676
+    },
+    "imitate_sorting_sequence": {
+      "n": 150,
+      "sr": 1.3333333333333333,
+      "score": 2.5000000000000004
+    },
+    "insert_key": {
+      "n": 150,
+      "sr": 1.3333333333333333,
+      "score": 16.13333333333335
+    },
+    "insert_tubes": {
+      "n": 150,
+      "sr": 50.0,
+      "score": 65.19999999999997
+    },
+    "make_kong": {
+      "n": 150,
+      "sr": 20.0,
+      "score": 20.0
+    },
+    "make_toast": {
+      "n": 150,
+      "sr": 28.666666666666668,
+      "score": 44.833333333333336
+    },
+    "match_and_pick_from_conveyor": {
+      "n": 150,
+      "sr": 66.66666666666666,
+      "score": 66.66666666666666
+    },
+    "organize_table": {
+      "n": 150,
+      "sr": 28.0,
+      "score": 72.16666666666667
+    },
+    "pack_objects_into_box": {
+      "n": 150,
+      "sr": 12.0,
+      "score": 36.86666666666667
+    },
+    "pick_from_conveyor_by_image": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 0.0
+    },
+    "play_Xylophone": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 0.0
+    },
+    "play_stacking_toy": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 7.333333333333332
+    },
+    "play_tic_tac_toe": {
+      "n": 150,
+      "sr": 49.333333333333336,
+      "score": 85.43333333333332
+    },
+    "plug_in_charger": {
+      "n": 150,
+      "sr": 9.333333333333334,
+      "score": 9.333333333333334
+    },
+    "pour_balls_into_vase": {
+      "n": 150,
+      "sr": 52.666666666666664,
+      "score": 52.666666666666664
+    },
+    "pour_by_language": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 0.13333333333333333
+    },
+    "pour_liquid_into_cup": {
+      "n": 150,
+      "sr": 40.0,
+      "score": 40.0
+    },
+    "press_by_number": {
+      "n": 150,
+      "sr": 4.0,
+      "score": 4.0
+    },
+    "push_T": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 0.0
+    },
+    "put_bottles_into_dustbin": {
+      "n": 150,
+      "sr": 93.33333333333333,
+      "score": 95.6
+    },
+    "solve_equation": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 0.0
+    },
+    "sort_nesting_dolls_by_size": {
+      "n": 150,
+      "sr": 6.0,
+      "score": 6.0
+    },
+    "stack_blocks": {
+      "n": 150,
+      "sr": 41.333333333333336,
+      "score": 46.133333333333304
+    },
+    "stack_blocks_by_language": {
+      "n": 150,
+      "sr": 0.6666666666666666,
+      "score": 3.4666666666666672
+    },
+    "stack_bowls": {
+      "n": 150,
+      "sr": 58.0,
+      "score": 63.49999999999995
+    },
+    "store_laptop_and_headphones": {
+      "n": 150,
+      "sr": 48.666666666666664,
+      "score": 63.33333333333332
+    },
+    "store_tools_in_toolbox": {
+      "n": 150,
+      "sr": 0.0,
+      "score": 1.0
+    },
+    "swap_T": {
+      "n": 150,
+      "sr": 36.0,
+      "score": 36.0
+    },
+    "swap_blocks": {
+      "n": 150,
+      "sr": 70.66666666666667,
+      "score": 70.66666666666667
+    },
+    "sweep_blocks": {
+      "n": 150,
+      "sr": 4.666666666666667,
+      "score": 4.666666666666667
+    }
+  },
+  "model": "Pelican-Unify 2.0 policy",
+  "per_seed": [
+    {
+      "seed": 0,
+      "sr": 26.133333333333333,
+      "score": 32.88916666666667
+    },
+    {
+      "seed": 1,
+      "sr": 25.78333333333334,
+      "score": 32.660000000000004
+    },
+    {
+      "seed": 2,
+      "sr": 26.8,
+      "score": 33.55
+    }
+  ],
+  "protocol": {
+    "commit": "1c1755931445fa74c4ccf3a6dcd240fc9bf2f85e",
+    "source_url": "https://github.com/RoboDojo-Benchmark/RoboDojo/blob/1c1755931445fa74c4ccf3a6dcd240fc9bf2f85e/scripts/internal/summarize_result.py",
+    "sha256": "ea7e9c985817b1dc548b1b258e3cb6a9b5547e41cc7f34c69325452b0efacd82",
+    "mode": "native simulator (no VLM adjudication)",
+    "episodes_per_task_seed": 50,
+    "generalization_variants": {
+      "base": 25,
+      "random": 25
+    }
+  }
+}

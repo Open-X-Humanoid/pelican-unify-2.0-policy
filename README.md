@@ -17,6 +17,7 @@
 **Pelican-Unify 2.0 Policy** turns a language instruction and live camera views into actions for two robot arms. It keeps a visual record of the starting scene and recent movements so it can plan the next step from what actually happened.
 
 <p align="center">
+  <a href="#robodojo-post-training"><strong>Post-training</strong></a> &nbsp; · &nbsp;
   <a href="#real-robot-demos"><strong>Real robots</strong></a> &nbsp; · &nbsp;
   <a href="#architecture"><strong>Architecture</strong></a> &nbsp; · &nbsp;
   <a href="#benchmarks"><strong>Benchmarks</strong></a> &nbsp; · &nbsp;
@@ -64,6 +65,16 @@ Consider a desk with a mouse, a keyboard and an alarm clock. Once the mouse is o
 
 The three stages share Qwen3.5 weights and use different prompts. A Wan2.2 VAE encodes the first frame and recent visual history, which occupy separate positions before the current observation.
 
+## RoboDojo post-training
+
+The [training code](src/pelican/train.py) adapts the released base policy to dual-arm ARX X5 manipulation. The policy takes an instruction, three camera views and measured robot states. It predicts 32 end-effector commands per arm for execution at 25 Hz.
+
+1. [Install the package and download the weights](docs/installation.md). Use `Base/` for training or `RoboDojo/` for evaluation. Both use the shared model assets.
+2. [Prepare the 3,500 demonstrations](docs/training.md#data) and [check one batch on a single GPU](docs/training.md#one-batch-check).
+3. [Launch distributed training](docs/training.md#reference-recipe) or [evaluate the trained policy](docs/evaluation.md#one-task) in RoboDojo.
+
+[Training configuration](configs/robodojo.toml) · [Python API](docs/evaluation.md#python-api) · [Validation](docs/validation.md) · [Contributing](docs/CONTRIBUTING.md)
+
 ## Benchmarks
 
 ### RoboExam · T3 results · CK17451
@@ -110,6 +121,12 @@ Both scenes start with two pink buttons. The requested color pattern changes whi
 
 ### RoboDojo
 
+| Model | Verified score | Success rate | Episodes |
+|---|---:|---:|---:|
+| Pelican-Unify 2.0 policy | **33.03 ± 0.38** | **26.24% ± 0.42 pp** | 6,300 |
+
+These results correspond to the [RoboDojo weights](https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Policy/tree/main/RoboDojo) across 42 tasks and three seeds. The five dimensions have equal weight. The ± values give the standard deviation across seeds. See the [per-task results](docs/results/README.md) and [results JSON](docs/results/robodojo.json).
+
 Official RoboDojo results for **Pelican-Unify 2.0 Nano Preview** are pending.
 
 ## Grasp recovery
@@ -149,6 +166,10 @@ The pipeline checks camera stability and grasp visibility, aligns egocentric han
 [![Quality control, egocentric processing and subtask annotation prepare training targets.](assets/figures/data-pipeline.png)](assets/figures/data-pipeline.png)
 
 These signals support language, video and action learning. During execution training, the diffusion transformer predicts video and actions together through flow matching. A stop-gradient at the language interface keeps the execution loss from updating the language model.
+
+## License
+
+The RoboDojo code is available under [Apache 2.0](LICENSE). See [component notices](docs/licenses/README.md) for third-party terms. The model weights and demonstrations are distributed separately.
 
 ---
 

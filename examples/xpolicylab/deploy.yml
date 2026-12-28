@@ -1,0 +1,16 @@
+policy_name: Unify
+protocol: ws
+host: localhost
+port: null
+bench_name: null
+task_name: null
+ckpt_name: null
+env_cfg_type: null
+seed: null
+action_type: null
+gpu_id: null
+eval_batch: false
+runtime_config: null
+request_timeout_s: 1800
+denoise_steps: 10
+guidance: 1.0

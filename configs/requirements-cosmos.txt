@@ -1,0 +1,2 @@
+# Install with --no-deps after requirements-gpu.txt. See docs/installation.md.
+cosmos-framework @ https://github.com/NVIDIA/cosmos-framework/archive/505041197b257b5bace2405415a3f3d5512fc94d.zip

@@ -1,0 +1,6 @@
+Pelican Unify for RoboDojo
+
+The project's own code is released under Apache-2.0.
+The included components retain their respective copyright notices and licenses.
+See docs/licenses/README.md for component provenance and notices.
+Model weights, processors and data are distributed separately.
