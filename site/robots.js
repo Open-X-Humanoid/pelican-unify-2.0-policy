@@ -29,6 +29,13 @@
        {id:'equation-ood', label:'Out of distribution', title:'9 + 8 = □7', detail:'The right gripper places 1 in front of 7 to make 17 among multicolored blocks on a grid.'}
      ]
    },
+   towel: {
+     intro: 'Fold a blue towel in two steps. First fold the lower edge to the upper edge, then fold the left end to the right.',
+     note: 'T2, standard layout L1. Head-camera recording shown at 8× speed.',
+     clips: [
+       {id:'fold-towel', label:'Standard layout · L1', title:'Blue towel', detail:'Fold the bottom edge up to the top edge, then fold the left end over to the right.'}
+     ]
+   },
    xylophone: {
      intro: 'Follow the mallet from two cameras on the AgileX PiPER. The front view shows the reach and the wrist view shows each strike.',
      note: 'Synchronized excerpts at 4× speed, without audio. Each table surface shows a separate trial.',
@@ -109,7 +116,7 @@
    running = false
    cancelAnimationFrame(animation)
    videos.forEach(v => v.pause())
-   state(transport,false,'both clips')
+   state(transport,false,task === 'towel' ? 'towel clip' : 'both clips')
  }
  function seek(t) {
    for (const video of videos) {
@@ -124,7 +131,7 @@
    display(t)
    if (master.ended) { stop(); return }
    // Both views share a clock. Hold the last frame if one recording ends first.
-   if (!master.seeking && !other.seeking && other.readyState >= 2 && Math.abs(Math.min(t,other.duration)-other.currentTime) > .09) {
+   if (other && !master.seeking && !other.seeking && other.readyState >= 2 && Math.abs(Math.min(t,other.duration)-other.currentTime) > .09) {
      other.currentTime = Math.min(t,other.duration)
    }
    animation = requestAnimationFrame(sync)
@@ -135,12 +142,12 @@
    status.hidden = true
    running = true
    started = true
-   state(transport,true,'both clips')
+   state(transport,true,task === 'towel' ? 'towel clip' : 'both clips')
    const attempt = ++version
    Promise.all(videos.map(v => v.currentTime >= v.duration ? null : v.play())).catch(() => {
      if (!running || attempt !== version) return
      stop()
-     status.textContent = 'Could not play both clips. Press play to retry or open an individual video.'
+   status.textContent = 'Could not play the video. Press play to retry or open the video.'
      status.hidden = false
    })
    sync()
@@ -196,7 +203,15 @@
    pair.dataset.task = task
    pair.replaceChildren(...demo.clips.map(view))
    steps = pair.querySelectorAll('.sequence button')
-   scrub.max = task === 'xylophone' ? 22 : 10
+   scrub.max = task === 'towel' ? 30.73 : task === 'xylophone' ? 22 : 10
+   if (task === 'towel') {
+     const video = videos[0]
+     video.addEventListener('loadedmetadata', () => {
+       if (task !== 'towel' || videos[0] !== video) return
+       scrub.max = video.duration
+       display(video.currentTime)
+     }, {once:true})
+   }
    display(0)
    if (autoplay) {
      play()
