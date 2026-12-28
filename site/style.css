@@ -11,6 +11,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 svg{width:19px;height:19px;flex:none}.symbols,#menu{display:none}
 [hidden]{display:none!important}
 .wrap{width:min(86.5%,1260px);margin:auto}
+.teaser{padding-top:clamp(32px,5vw,60px)}
+.teaser a{display:block;cursor:zoom-in}
+.teaser img{display:block;width:100%;height:auto;border-radius:12px}
+.teaser figcaption{margin:16px auto 0;max-width:96ch;color:var(--muted);font-size:clamp(14px,1.2vw,16px)}
+.teaser strong{color:#f6f9ff}
 .row,.bar,.brand,nav,.project-links,.project-links a,.primary,.secondary,.actions,.switch,.eyebrow,.circle,.diagram span{display:flex;align-items:center}
 .row,.bar{justify-content:space-between;gap:20px;flex-wrap:wrap}
 header{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}

@@ -17,6 +17,12 @@
 **Pelican-Unify 2.0 Policy** turns a language instruction and live camera views into actions for two robot arms. It keeps a visual record of the starting scene and recent movements so it can plan the next step from what actually happened.
 
 <p align="center">
+  <a href="assets/teaser.png"><img src="assets/teaser.png" width="100%" alt="Pelican-Unify 2.0 pretraining data: 8,800 hours of egocentric video (39%) and 13,800 hours of robot demonstrations (61%), with the unified policy and its training targets."></a>
+</p>
+
+**Learning from human and robot demonstrations.** The left panel shows the share of recorded hours by source. Human hands and robot grippers share an end-effector representation. The right panel pairs future frames with recorded movements of both arms in a color-sorting demonstration.
+
+<p align="center">
   <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#robots"><img src="assets/previews/real-robots.webp" width="100%" alt="Robots stack three blocks, fill the missing digit in 9 + 8 = 17 and play a rainbow xylophone."></a>
   <br>
   <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/#stacking">Follow the plan</a> &nbsp; · &nbsp;
