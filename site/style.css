@@ -16,6 +16,13 @@ svg{width:19px;height:19px;flex:none}.symbols,#menu{display:none}
 .teaser img{display:block;width:100%;height:auto;border-radius:12px}
 .teaser figcaption{margin:16px auto 0;max-width:96ch;color:var(--muted);font-size:clamp(14px,1.2vw,16px)}
 .teaser strong{color:#f6f9ff}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px auto 0;padding:0 0 8px;list-style:none}
+.facts li{border:1px solid var(--rule);border-radius:14px;padding:16px 18px;background:#0c1522}
+.facts strong{display:block;color:#f6f9ff;font-size:clamp(22px,2vw,30px);letter-spacing:-.045em;line-height:1.1}
+.facts span{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.4}
+.lead{max-width:78ch;margin:0 0 22px;color:#d5deea}
+.scroll{overflow-x:auto}
+.scroll table{min-width:640px}
 .row,.bar,.brand,nav,.project-links,.project-links a,.primary,.secondary,.actions,.switch,.eyebrow,.circle,.diagram span{display:flex;align-items:center}
 .row,.bar{justify-content:space-between;gap:20px;flex-wrap:wrap}
 header{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
@@ -75,12 +82,12 @@ h3{font-size:24px;letter-spacing:-.8px;font-weight:620;margin-bottom:10px}
 .diagram img{display:block;background:#fff;width:100%;height:auto;padding:1.4%;border-radius:12px}
 .diagram span{margin-top:10px;justify-content:end;gap:8px;color:var(--mint);font-size:14px}
 .diagram svg{width:15px}
-#exam,#dojo{margin-top:42px}h3 small{margin-left:10px}
+#quiz,#twin,#dojo{margin-top:42px}h3 small{margin-left:10px}
 table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
 th,td{padding:14px 12px;border-bottom:1px solid var(--rule);font-weight:550}
 th:first-child{text-align:left}
 thead th{color:var(--muted);font-size:14px}
-tbody tr:last-child{background:#102826;color:var(--mint)}
+tbody tr.ours{background:#102826;color:var(--mint)}
 tbody tr:hover{background:#ffffff0d}
 .text,details p{max-width:810px;margin:22px 0 32px}
 details{margin-top:20px}summary{font-weight:700}
@@ -113,6 +120,7 @@ nav.open{display:grid}#menu{display:grid;place-items:center;width:36px;height:38
 .project-links span{display:none}
 }
 @media(max-width:760px){
+.facts{grid-template-columns:1fr 1fr}
 .eyebrow{font-size:10px}
 .block,#demos{padding:42px 0}.switch{gap:0}.switch button{font-size:13px;padding:7px 10px}
 .gallery{gap:24px 12px;margin-top:22px}.title{font-size:16px}.time{font-size:11px;right:10px;bottom:13px}

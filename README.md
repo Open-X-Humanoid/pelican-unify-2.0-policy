@@ -14,10 +14,13 @@
   <a href="https://modelscope.cn/models/X-Humanoid/pelican-unify-2.0-policy"><img src="site/modelscope.png" width="18" height="18" alt="" valign="middle">&nbsp;&nbsp;<strong>ModelScope</strong></a>
 </p>
 
-**Pelican-Unify 2.0 Policy** turns a language instruction and live camera views into actions for two robot arms. It keeps a visual record of the starting scene and recent movements so it can plan the next step from what actually happened.
+**Pelican-Unify 2.0 Policy** learns bimanual manipulation from egocentric human video and robot demonstrations. A vision-language model describes the task and anticipates the next subtask. A diffusion transformer uses those representations to predict future video and both arms together.
+
+| **22,600 h** | **1st of 8** | **56.1%** | **28.33%** |
+|:--|:--|:--|:--|
+| 1.81 million human and robot recordings | RoboQuiz Simulation Deployment | RoboTwin mean success | RoboDojo success, local evaluation |
 
 <p align="center">
-  <a href="#robodojo-post-training"><strong>Post-training</strong></a> &nbsp; · &nbsp;
   <a href="#real-robot-demos"><strong>Real robots</strong></a> &nbsp; · &nbsp;
   <a href="#architecture"><strong>Architecture</strong></a> &nbsp; · &nbsp;
   <a href="#benchmarks"><strong>Benchmarks</strong></a> &nbsp; · &nbsp;
@@ -59,25 +62,17 @@ Consider a desk with a mouse, a keyboard and an alarm clock. Once the mouse is o
 
 [View the full-resolution diagram (3840 × 1881 PNG)](https://raw.githubusercontent.com/Open-X-Humanoid/pelican-unify-2.0-policy/main/assets/figures/inference_overview.png)
 
-1. **Think.** Given the initial scene and the full instruction, the vision-language model identifies the objects and the order of operations.
-2. **Plan.** The model compares the latest views with the initial frame and recent plans. It selects a subtask and marks the starting and target regions for the movement.
-3. **Execute.** A Cosmos diffusion transformer uses action queries, robot state and visual observations to jointly predict future video and a 32-step action chunk. New observations inform the next plan.
+1. **Think.** Given the instruction and the first frame, the vision-language model writes a description of the completed task and keeps it for the episode.
+2. **Plan.** The model compares the latest views with that description and its earlier decisions. It names the next subtask and marks the start and goal.
+3. **Execute.** The diffusion transformer predicts the next video and 32 actions for each arm. New observations and the actions just taken inform the following plan.
 
-The three stages share Qwen3.5 weights and use different prompts. A Wan2.2 VAE encodes the first frame and recent visual history, which occupy separate positions before the current observation.
-
-## RoboDojo post-training
-
-The [training code](src/pelican/train.py) adapts the released base policy to dual-arm ARX X5 manipulation. The policy takes an instruction, three camera views and measured robot states. It predicts 32 end-effector commands per arm for execution at 25 Hz.
-
-1. [Install the package and download the weights](docs/installation.md). Use `Base/` for training or `RoboDojo/` for evaluation. Both use the shared model assets.
-2. [Prepare the 3,500 demonstrations](docs/training.md#data) and [check one batch on a single GPU](docs/training.md#one-batch-check).
-3. [Launch distributed training](docs/training.md#reference-recipe) or [evaluate the trained policy](docs/evaluation.md#one-task) in RoboDojo.
-
-[Training configuration](configs/robodojo.toml) · [Python API](docs/evaluation.md#python-api) · [Validation](docs/validation.md) · [Contributing](docs/CONTRIBUTING.md)
+Qwen3.5-2B and a 7.4B diffusion transformer initialized from Cosmos3 share the task. Cosmos3-Nano supplies the video encoder and decoder. The diagram shows joint pretraining. Think, Plan, and Execute are the post-training procedure, with separate prompts on one vision-language model. The RoboDojo result below uses the pretrained representations without decoding an explicit plan.
 
 ## Benchmarks
 
-### RoboExam · T3 results · CK17451
+### RoboQuiz 1.0 · Simulation Deployment · CK17451
+
+The submission ranks first of eight policies on both score and success rate. The score is **25.1**. The success rate is **26.33%**. The score combines task progress, interaction quality, and motion smoothness.
 
 | Setting | Successes / scored episodes | Reported SR ↑ | Subtask score ↑ |
 |:--|--:|--:|--:|
@@ -87,7 +82,7 @@ The [training code](src/pelican/train.py) adapts the released base policy to dua
 | Behavioral OOD | 32/119 | 26.67% | 33.40 |
 | **OOD mean** | **89/359** | **24.72%** | **30.84** |
 | Recovery | 26/120 | 21.67% | 28.00 |
-| **T3 overall** | **158/599** | **26.33%** | **32.02** |
+| **Overall** | **158/599** | **26.33%** | **32.02** |
 
 The OOD mean gives equal weight to visual, semantic and behavioral shifts. Episode counts are pooled. Reported success rates (SR) follow the evaluation summary and can differ from the fraction of scored episodes that succeeded.
 
@@ -119,15 +114,33 @@ Both scenes start with two pink buttons. The requested color pattern changes whi
 
 </details>
 
+### RoboTwin 2.0
+
+The vision-language model stays frozen. After 10,740 updates, the first 50 seeds on each of 50 tasks give 1,000 trials. The mean weights Clean and Randomized scenes equally. Pelican-Unify 2.0 completes 442 of 500 Clean trials and 119 of 500 Randomized trials.
+
+| Policy | Clean | Randomized | Mean |
+|:--|--:|--:|--:|
+| **Pelican-Unify 2.0** | **88.4%** | 23.8% | **56.1%** |
+| AW-0 | 85.6% | 20.6% | 53.1% |
+| WLA | 75.8% | 3.0% | 39.4% |
+| π<sub>0.5</sub> | 51.4% | 25.6% | 38.5% |
+| DreamZero | 42.6% | **26.0%** | 34.3% |
+| EgoScale | 33.8% | 2.6% | 18.2% |
+
 ### RoboDojo
 
-| Model | Verified score | Success rate | Episodes |
-|---|---:|---:|---:|
-| Pelican-Unify 2.0 policy | **33.03 ± 0.38** | **26.24% ± 0.42 pp** | 6,300 |
+A local evaluation covers 42 tasks, with 150 trials each and 6,300 trials in total. Pelican-Unify 2.0 reaches an overall progress score of **34.87** and a success rate of **28.33%**. Execution does not decode an explicit plan. This is not an official leaderboard submission.
 
-These results correspond to the [RoboDojo weights](https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Policy/tree/main/RoboDojo) across 42 tasks and three seeds. The five dimensions have equal weight. The ± values give the standard deviation across seeds. See the [per-task results](docs/results/README.md) and [results JSON](docs/results/robodojo.json).
+Subtask pretraining before fine-tuning raises the success rate from 25.37% to 28.33%. Both policies start from the same pretrained checkpoint and use the same 3,500 demonstrations. The largest gain is on memory tasks, from 44.89% to 54.11%.
 
-Official RoboDojo results for **Pelican-Unify 2.0 Nano Preview** are pending.
+| Category | Direct score | Direct SR | + Subtask score | + Subtask SR |
+|:--|--:|--:|--:|--:|
+| Generalization | 27.06 | 21.28% | 29.96 | 23.06% |
+| Precision | 39.32 | 31.25% | 41.04 | 32.50% |
+| Long horizon | 45.17 | 28.17% | 47.32 | 30.75% |
+| Memory | 45.11 | 44.89% | 54.36 | 54.11% |
+| Open-ended | 1.65 | 1.25% | 1.66 | 1.25% |
+| **Overall** | **31.66** | **25.37%** | **34.87** | **28.33%** |
 
 ## Grasp recovery
 
@@ -161,15 +174,11 @@ The four successful runs below show changes in surface texture, object appearanc
 
 ### From demonstrations to training targets
 
-The pipeline checks camera stability and grasp visibility, aligns egocentric hand motion with a shared end-effector representation, and annotates subtasks with refined temporal boundaries.
+Pretraining uses 22,600 hours across 1.81 million recordings: 10,100 hours from physical robots, 3,700 from simulation, and 8,800 from egocentric video. Dual-arm systems account for 94.3% of the robot hours. The pipeline checks camera stability and grasp visibility, aligns a human grasp with a gripper pose, and refines each subtask boundary.
 
 [![Quality control, egocentric processing and subtask annotation prepare training targets.](assets/figures/data-pipeline.png)](assets/figures/data-pipeline.png)
 
 These signals support language, video and action learning. During execution training, the diffusion transformer predicts video and actions together through flow matching. A stop-gradient at the language interface keeps the execution loss from updating the language model.
-
-## License
-
-The RoboDojo code is available under [Apache 2.0](LICENSE). See [component notices](docs/licenses/README.md) for third-party terms. The model weights and demonstrations are distributed separately.
 
 ---
 
