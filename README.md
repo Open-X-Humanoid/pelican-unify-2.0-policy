@@ -4,6 +4,9 @@
 
 <p align="center">
   <strong>Beijing Innovation Center of Humanoid Robotics (X-Humanoid)</strong><br>
+  <a href="https://github.com/Open-X-Humanoid/pelican-unify-2.0-policy"><strong>GitHub</strong></a> &nbsp; · &nbsp;
+  <a href="https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Policy"><strong>Hugging Face</strong></a> &nbsp; · &nbsp;
+  <a href="https://modelscope.cn/models/X-Humanoid/pelican-unify-2.0-policy"><strong>ModelScope</strong></a><br>
   <a href="https://open-x-humanoid.github.io/pelican-unify-2.0-policy/"><strong>Project page</strong></a> &nbsp; · &nbsp;
   <a href="#real-robot-demos">Real robots</a> &nbsp; · &nbsp;
   <a href="#how-it-works">Architecture</a> &nbsp; · &nbsp;
