@@ -44,9 +44,9 @@ On the [project page](https://open-x-humanoid.github.io/pelican-unify-2.0-policy
 
 Consider a desk with a mouse, a keyboard and an alarm clock. Once the mouse is on its pad, the robot needs to switch to the keyboard. The first frame shows where everything started. Recent views show which part of the instruction the robot has already carried out.
 
-[![Think, Plan and Execute share a Qwen3.5 model. Visual memory, the current view, action queries and robot state condition a Cosmos diffusion transformer.](assets/figures/inference_overview.png)](https://raw.githubusercontent.com/Open-X-Humanoid/pelican-unify-2.0-policy/main/assets/figures/inference_overview.png)
+[![Joint pretraining architecture with a VLM and MM-DiT, task targets and attention masks.](assets/figures/inference_overview.png)](https://raw.githubusercontent.com/Open-X-Humanoid/pelican-unify-2.0-policy/main/assets/figures/inference_overview.png)
 
-[View the full-resolution diagram (5100 × 2781 PNG)](https://raw.githubusercontent.com/Open-X-Humanoid/pelican-unify-2.0-policy/main/assets/figures/inference_overview.png)
+[View the full-resolution diagram (3840 × 1881 PNG)](https://raw.githubusercontent.com/Open-X-Humanoid/pelican-unify-2.0-policy/main/assets/figures/inference_overview.png)
 
 1. **Think.** Given the initial scene and the full instruction, the vision-language model identifies the objects and the order of operations.
 2. **Plan.** The model compares the latest views with the initial frame and recent plans. It selects a subtask and marks the starting and target regions for the movement.
