@@ -174,7 +174,10 @@ h1{font-size:clamp(48px,5.98vw,88px)}
 .film:hover video{filter:brightness(1.08)}
 #pair[data-task=stacking] video{width:150%}
 #pair[data-task=xylophone] .film{aspect-ratio:4/3}
-#pair[data-task=towel]{grid-template-columns:minmax(0,760px)}
+#pair[data-task=towel]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clip-description{font-size:15px;line-height:1.55;margin:12px 0 6px;color:#d2dbe8}
+.clip-source{font-size:10px;letter-spacing:.06em;color:var(--muted)}
+@media(max-width:900px){#pair[data-task=towel]{grid-template-columns:1fr}}
 .enlarge{width:33px;height:33px;border-radius:50%;right:12px;bottom:12px;justify-content:center}
 .enlarge svg{width:16px}
 .sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}

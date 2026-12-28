@@ -30,10 +30,12 @@
      ]
    },
    towel: {
-     intro: 'Fold a blue towel in two steps. First fold the lower edge to the upper edge, then fold the left end to the right.',
-     note: 'T2, standard layout L1. Head-camera recording shown at 8× speed.',
+     intro: 'Compare towel folding across a new layout, a reworded instruction and a recovery task. The first two use the same two folds.',
+     note: 'Head-camera recordings shown at 8× speed. Open any video for individual playback.',
      clips: [
-       {id:'fold-towel', label:'Standard layout · L1', title:'Blue towel', detail:'Fold the bottom edge up to the top edge, then fold the left end over to the right.'}
+       {id:'towel-id3', label:'ID3 · Standard layout L3', title:'Two folds', detail:'Move the towel to L3. Fold the bottom edge up to the top edge, then fold the left end over to the right. A narrow blue edge remains visible after release.', source:'ID1-L3 · a14 · 01:30:39 · 32 s'},
+       {id:'towel-s1', label:'S1 · Semantic OOD', title:'Align the edges', detail:'At L2, align the bottom edge with the top edge, then align the left edge with the right edge. The towel stays square after release.', source:'S1 · a4 · 16:49:12 · 28 s'},
+       {id:'towel-fr1', label:'FR1 · Recovery', title:'Complete the second fold', detail:'The first fold is prepared by hand. Use the left gripper to fold the strip from left to right. The gripper withdraws around 12 s and the square holds until the end.', source:'FR1 · a1 · 14:25:47 · 31 s'}
      ]
    },
    xylophone: {
@@ -131,8 +133,10 @@
    display(t)
    if (master.ended) { stop(); return }
    // Both views share a clock. Hold the last frame if one recording ends first.
-   if (other && !master.seeking && !other.seeking && other.readyState >= 2 && Math.abs(Math.min(t,other.duration)-other.currentTime) > .09) {
-     other.currentTime = Math.min(t,other.duration)
+   for (const other of videos.slice(1)) {
+     if (!master.seeking && !other.seeking && other.readyState >= 2 && Math.abs(Math.min(t,other.duration)-other.currentTime) > .09) {
+       other.currentTime = Math.min(t,other.duration)
+     }
    }
    animation = requestAnimationFrame(sync)
  }
@@ -142,7 +146,7 @@
    status.hidden = true
    running = true
    started = true
-   state(transport,true,task === 'towel' ? 'towel clip' : 'both clips')
+   state(transport,true,task === 'towel' ? 'towel clips' : 'both clips')
    const attempt = ++version
    Promise.all(videos.map(v => v.currentTime >= v.duration ? null : v.play())).catch(() => {
      if (!running || attempt !== version) return
@@ -171,6 +175,15 @@
    const button = panel.querySelector('button')
    button.setAttribute('aria-label','Open ' + title + (clip.steps ? ' with plan' : ''))
    button.onclick = () => openVideo(title, clip.detail + (isMallet ? ' Shown at 4× speed.' : ''), id)
+   if (clip.source) {
+     const description = document.createElement('p')
+     description.className = 'clip-description'
+     description.textContent = clip.detail
+     const source = document.createElement('small')
+     source.className = 'clip-source'
+     source.textContent = clip.source
+     panel.append(description, source)
+   }
    videos.push(v)
    if (clip.steps) {
      const row = document.createElement('div')
@@ -203,7 +216,7 @@
    pair.dataset.task = task
    pair.replaceChildren(...demo.clips.map(view))
    steps = pair.querySelectorAll('.sequence button')
-   scrub.max = task === 'towel' ? 30.73 : task === 'xylophone' ? 22 : 10
+   scrub.max = task === 'towel' ? 32 : task === 'xylophone' ? 22 : 10
    if (task === 'towel') {
      const video = videos[0]
      video.addEventListener('loadedmetadata', () => {
